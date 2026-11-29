@@ -271,12 +271,13 @@ describe('Business Profile screen', () => {
     expect(html).toContain('&lt;img');
   });
 
-  it('the Dashboard card links Review to the profile and Start/Continue to the workbook', () => {
+  it('the Dashboard card links Review to the profile, Continue to the workbook and Start to the start choice', () => {
     const card = (status: 'not-started' | 'in-progress' | 'complete') =>
       renderToStaticMarkup(createElement(DiscoveryCard, { load: { kind: 'ready', status } }));
     expect(card('complete')).toContain(`href="#${PROFILE_ROUTE}"`);
     expect(card('complete')).not.toContain('href="#/discovery/business-self-assessment"');
     expect(card('in-progress')).toContain('href="#/discovery/business-self-assessment"');
-    expect(card('not-started')).toContain('href="#/discovery/business-self-assessment"');
+    expect(card('not-started')).toContain('href="#/discovery/start"');
+    expect(card('not-started')).not.toContain('href="#/discovery/business-self-assessment"');
   });
 });

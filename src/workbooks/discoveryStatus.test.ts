@@ -168,8 +168,9 @@ describe('Discovery card', () => {
     expect(DISCOVERY_COPY[status].title).toBe(title);
     expect(html).toContain(title);
     expect(html).toContain(action);
-    // Start and Continue open the workbook; Review opens the Business Profile (Task 009).
-    expect(html).toContain(status === 'complete' ? 'href="#/discovery/profile"' : 'href="#/discovery/business-self-assessment"');
+    // Start opens the start choice (Task 015); Continue opens the workbook; Review opens the Business Profile (Task 009).
+    const href = status === 'complete' ? '#/discovery/profile' : status === 'not-started' ? '#/discovery/start' : '#/discovery/business-self-assessment';
+    expect(html).toContain(`href="${href}"`);
   });
 
   it('shows a neutral state, with no Start/Continue/Review wording, while loading', () => {
@@ -178,10 +179,10 @@ describe('Discovery card', () => {
     expect(html).not.toMatch(/Start Business Discovery|Continue Discovery|Review Business Profile/);
   });
 
-  it('on a read error shows the start wording, a notice, and still links to the assessment', () => {
+  it('on a read error shows the start wording, a notice, and still links to the start choice', () => {
     const html = renderToStaticMarkup(createElement(DiscoveryCard, { load: { kind: 'error' } }));
     expect(html).toContain('Start Business Discovery');
     expect(html).toContain('could not be read');
-    expect(html).toContain('href="#/discovery/business-self-assessment"');
+    expect(html).toContain('href="#/discovery/start"');
   });
 });

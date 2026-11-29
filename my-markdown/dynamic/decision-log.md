@@ -23,6 +23,8 @@ Significant product, architectural and technical decisions with reasons and cons
 
 **D-10 Backup reminder after 7 days.** Provisional (Task 011). A passive card, not a notification; wording awaiting the owner's confirmation (spec 22 item 6).
 
+**D-18 Start choice is one field on the stored Business Profile item.** Decided for the storage, Provisional for the wording (Task 015). `fields.start_choice` is `'from-zero'` or `'existing-business'`. Saving it creates the profile item if needed, so the item can exist with no answers (`answered: 0`, status `not-started`); the Business Profile screen is unaffected because it derives from the answers. The labels and one-line descriptions on S10 are the implementer's wording, not from the specification, and await the owner's confirmation. Nothing reads the choice yet: S12 and the recommended path are blocked on source material. Consequence: when profile editing is designed (open decision under D-04), `start_choice` is a user-owned field, not a derived one.
+
 ## Architecture and tooling
 **D-11 Stack.** Decided (Task 001). React 19, strict TypeScript, Vite 7, plain CSS tokens, an in-repo hash router; runtime dependencies are `react` and `react-dom` plus Capacitor. Reason: smallest thing that works offline in a WebView; fewer moving parts to maintain.
 

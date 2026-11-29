@@ -272,3 +272,26 @@
   flex-direction: column;
   gap: var(--space-1);
 }
+
+/* Discovery start choice (S10) */
+.start__choices {
+  border: 1px solid var(--color-line);
+  margin: 0;
+  min-width: 0;
+}
+
+.start__option {
+  align-items: flex-start;
+  padding-block: var(--space-3);
+}
+
+.start__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.start__label {
+  font-weight: 600;
+}

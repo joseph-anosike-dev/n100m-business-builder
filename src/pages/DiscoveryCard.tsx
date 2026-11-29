@@ -1,6 +1,7 @@
 import { Link } from '../app/router';
 import { discoveryRoute } from '../workbooks/discoveryStatus';
 import { PROFILE_ROUTE } from '../workbooks/profile';
+import { START_ROUTE } from '../workbooks/startChoice';
 import type { DiscoveryLoad } from '../workbooks/useDiscoveryStatus';
 
 export type DiscoveryState = 'not-started' | 'in-progress' | 'complete';
@@ -24,7 +25,13 @@ export const DISCOVERY_COPY: Record<DiscoveryState, { title: string; body: strin
   },
 };
 
-/** Card for a known state. Start and Continue open the Business Self-Assessment; Review opens the Business Profile. */
+/** Start opens the start choice (S10, which leads on to the assessment); Continue opens the assessment; Review opens the Business Profile. */
+export function cardRoute(state: DiscoveryState): string {
+  if (state === 'complete') return PROFILE_ROUTE;
+  return state === 'not-started' ? START_ROUTE : discoveryRoute();
+}
+
+/** Card for a known state (see cardRoute for where each action goes). */
 export function DiscoveryCard({ load }: { load: DiscoveryLoad }) {
   if (load.kind === 'loading') {
     return (
@@ -49,7 +56,7 @@ export function DiscoveryCard({ load }: { load: DiscoveryLoad }) {
           Your saved progress could not be read right now. Opening the assessment will not change anything you saved.
         </p>
       ) : null}
-      <Link to={state === 'complete' ? PROFILE_ROUTE : discoveryRoute()} className="btn btn--accent">
+      <Link to={cardRoute(state)} className="btn btn--accent">
         {copy.action}
       </Link>
     </section>
