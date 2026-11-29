@@ -3,11 +3,11 @@
 Practical and current, not a wish list. What exists is in `product-state.md`; why decisions were made is in `decision-log.md`. Requirements live in the specification and are not repeated here.
 
 ## Done recently
-- Task 016, stricter storage input rules: the adapter rejects items with no slug, unknown type or unknown status (D-19). Awaiting the owner's local checks.
+- Task 016, stricter storage input rules: the adapter rejects items with no slug, unknown type or unknown status (D-19). Owner-run checks passed (709 tests, commit `8251a9b`).
 - Task 015, S10 start choice (spec S10, J1, J2): stored as `fields.start_choice` on the stored profile item; see `product-state.md` and D-18. The choice is not yet used by anything.
 
 ## Next milestone
-**Currency setting** (spec 11.4), the first unblocked item: small and independent. Profile editing (S13) and S12 are BLOCKED on owner decisions or source material (below). Confirm Task 016's local checks pass before starting.
+**Currency setting** (spec 11.4), the first unblocked item: small and independent. Profile editing (S13) and S12 are BLOCKED on owner decisions or source material (below). Task 016 is verified locally.
 
 ## After that, in order
 1. **Profile editing (S13 "viewable and editable").** The stored item exists, so an edit screen is possible. BLOCKED on one owner decision: edits to derived answers versus the workbook (see open decisions). `start_choice` is user-owned and can be edited directly.

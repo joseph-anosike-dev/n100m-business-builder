@@ -16,7 +16,7 @@ The actual current condition of the project. Planned work is in `roadmap.md`, re
 - **Task 014 and this documentation migration (superseded by the Task 015 run above):** had not been run locally when written. Task 014 was run only in a stand-in runner (28 files, 573 tests, all passing except one path artefact of the runner); 14 new tests are expected to bring the real total to 31 files and 643 tests. Record the real result here after the owner runs the checks.
 - **GitHub Actions "Android debug APK":** green for commit `c7cd2fa` (Task 015), which includes the code of Tasks 009 to 014.
 
-- **Task 016 (storage input rules):** written in a sandbox with no `node_modules` and no network, so `npm run typecheck`, `npm test` and `npm run build` have **not been run** on this code. Only the new `src/domain/itemValidation.ts` was type-checked on its own (`tsc --strict`, clean) and its logic exercised under Node. The new adapter tests (against fake-indexeddb) and the whole suite are unrun; the owner must run the three commands and record the real totals here (expected: 33 files, previous 665 tests plus the new ones).
+- **Owner machine, Task 016 (storage input rules), commit `8251a9b`, 2026-11-29:** `npm run typecheck` clean, `npm test` 33 files and 709 tests passed (Vitest 4.1.12; 44 more than the 665 before), `npm run build` succeeded (Vite 7.3.8, 115 modules). Pushed to `main`. The GitHub Actions "Android debug APK" result for this commit has not been recorded.
 
 ## What exists
 | Area | State | Evidence |
@@ -30,7 +30,7 @@ The actual current condition of the project. Planned work is in `roadmap.md`, re
 | Business Profile screen (`/discovery/profile`), read-only, derived from the answers | Implemented | Tested (logic, views); not seen on a phone |
 | Stored `business-profile` item kept in sync with saved answers (Task 014) | Implemented | Tested (owner-run suite passed); hook wiring untested; not seen on a phone |
 | S10 start choice (`/discovery/start`; `fields.start_choice` on the stored profile item; Dashboard Start opens it, Continue and Review unchanged; reachable later from the Discovery page link) (Task 015) | Implemented | Logic, view and export round trip tested (owner-run suite passed); route component and hook untested (no DOM tests); owner confirmed the flow on a phone |
-| Storage item rules (Task 016): `put-item` in `batch`, `putItem` and `importAll` rejects an item with no id, no non-empty text slug, an unknown type or an unknown status, before any write, with a `StorageError` that names the rule and never the data (`src/domain/itemValidation.ts`, D-19) | Implemented | New tests written (adapter and domain); NOT YET RUN on a real toolchain |
+| Storage item rules (Task 016): `put-item` in `batch`, `putItem` and `importAll` rejects an item with no id, no non-empty text slug, an unknown type or an unknown status, before any write, with a `StorageError` that names the rule and never the data (`src/domain/itemValidation.ts`, D-19) | Implemented | Tested (owner-run suite passed, 14 domain and 30 adapter tests added); no device check needed |
 | Backup and restore (ZIP, settings card, safety copy before restore, 7-day reminder card, storage status card) | Implemented | Tested; owner-verified through Task 013 runs; phone behaviour of the share sheet and file picker not individually confirmed |
 | Markdown export (Obsidian-compatible ZIP, `Business-Profile/`, `Workbooks/`, `Notes/`, `_attachments/`, generated summaries) | Implemented | Tested; owner phone test good |
 | Markdown import (ZIP of notes or an export; skip / overwrite / keep both; safety copy; deflate ZIPs; stable ids; report) | Implemented | Tested; owner phone test good |
@@ -41,7 +41,7 @@ The actual current condition of the project. Planned work is in `roadmap.md`, re
 | Any use of the start choice (recommended path, result rules, Roadmap stage) | Not built; the choice is stored only | n/a |
 
 ## Test suite
-Vitest, `src/**/*.test.ts`, node environment (no DOM; views are rendered to static markup). Last owner-run total: 32 files, 665 tests. Not covered: React hooks and routed screens, the router, theme settings, DOM parts of `androidBack.ts`, real IndexedDB, any Android device behaviour.
+Vitest, `src/**/*.test.ts`, node environment (no DOM; views are rendered to static markup). Last owner-run total: 33 files, 709 tests. Not covered: React hooks and routed screens, the router, theme settings, DOM parts of `androidBack.ts`, real IndexedDB, any Android device behaviour.
 
 ## Known defects and limitations
 - **Storage input is validated only for the envelope (Task 016).** The adapter now rejects a missing or empty slug, an unknown type or status and a missing id. It does not check `title`, `created`, `updated`, `fields`, `body`, `links` or `ai_assisted`; backup (`validItem`) and Markdown import still do their own fuller checks. The type and status lists exist in three places (`domain/itemValidation.ts`, `backup/backup.ts`, `import/markdownImport.ts`), each exhaustive, so a new type fails the type check in all three. Items already stored before Task 016 are not scanned or repaired; an old item with a bad slug stays readable and exportable but cannot be saved again.
@@ -58,5 +58,4 @@ Vitest, `src/**/*.test.ts`, node environment (no DOM; views are rendered to stat
 - Visual colour review was done in a desktop browser only.
 
 ## Immediate next steps
-1. Owner: run `npm run typecheck`, `npm test`, `npm run build` for Task 016 and record the real result under Latest verification.
-2. Then continue with the next milestone in `roadmap.md`.
+1. Nothing outstanding from Task 016 except confirming the GitHub Actions run for `8251a9b` is green. Continue with the next milestone in `roadmap.md`.
