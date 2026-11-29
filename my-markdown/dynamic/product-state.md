@@ -14,9 +14,9 @@ The actual current condition of the project. Planned work is in `roadmap.md`, re
 - **Owner machine, Task 013 (commit `6ff5828`):** `npm run typecheck` clean, `npm test` 30 files and 629 tests passed (Vitest 4.1.12), `npm run build` succeeded (Vite 7.3.8). Owner-reported phone test of Markdown export, import and re-import: good.
 - **Owner machine, Task 015 (S10 start choice), 2026-11-29:** `npm run typecheck` clean, `npm test` 32 files and 665 tests passed (Vitest 4.1.12), `npm run build` succeeded (Vite 7.3.8, 114 modules). This also covers Task 014 and the documentation migration, whose code was in the same tree. Earlier sandbox-only runs (a stand-in runner, a partial `tsc`, a headless-browser check of S10 at 360 and 820 px) are superseded by this. **Owner-confirmed afterwards (commit `c7cd2fa`):** the S10 start choice works on a phone, and the GitHub Actions "Android debug APK" workflow is green. Details of what was tried on the phone were not itemised, so treat anything beyond the S10 flow as still unconfirmed.
 - **Task 014 and this documentation migration (superseded by the Task 015 run above):** had not been run locally when written. Task 014 was run only in a stand-in runner (28 files, 573 tests, all passing except one path artefact of the runner); 14 new tests are expected to bring the real total to 31 files and 643 tests. Record the real result here after the owner runs the checks.
-- **GitHub Actions "Android debug APK":** green for commit `c7cd2fa` (Task 015), which includes the code of Tasks 009 to 014.
+- **GitHub Actions "Android debug APK":** green for the three most recent pushes, `82650d4`, `2a65e69` and `0989016` (owner-run `gh run list`, 2026-11-29). These contain the Task 016 code, so Task 016 is deployed as a debug APK build. No run was listed for `8251a9b` itself. Earlier: green for `c7cd2fa` (Task 015).
 
-- **Owner machine, Task 016 (storage input rules), commit `8251a9b`, 2026-11-29:** `npm run typecheck` clean, `npm test` 33 files and 709 tests passed (Vitest 4.1.12; 44 more than the 665 before), `npm run build` succeeded (Vite 7.3.8, 115 modules). Pushed to `main`. The GitHub Actions "Android debug APK" result for this commit has not been recorded.
+- **Owner machine, Task 016 (storage input rules), commit `8251a9b`, 2026-11-29:** `npm run typecheck` clean, `npm test` 33 files and 709 tests passed (Vitest 4.1.12; 44 more than the 665 before), `npm run build` succeeded (Vite 7.3.8, 115 modules). Pushed to `main`. Re-run on the final tree (`0989016`, 2026-11-29, after three docs-only commits): typecheck clean, 33 files and 709 tests passed, build succeeded (115 modules), working tree identical to `origin/main`.
 
 ## What exists
 | Area | State | Evidence |
@@ -58,4 +58,4 @@ Vitest, `src/**/*.test.ts`, node environment (no DOM; views are rendered to stat
 - Visual colour review was done in a desktop browser only.
 
 ## Immediate next steps
-1. Nothing outstanding from Task 016 except confirming the GitHub Actions run for `8251a9b` is green. Continue with the next milestone in `roadmap.md`.
+1. Nothing outstanding from Task 016. Continue with the next milestone in `roadmap.md` (Currency setting).

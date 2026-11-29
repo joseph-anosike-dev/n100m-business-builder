@@ -7,7 +7,7 @@ Practical and current, not a wish list. What exists is in `product-state.md`; wh
 - Task 015, S10 start choice (spec S10, J1, J2): stored as `fields.start_choice` on the stored profile item; see `product-state.md` and D-18. The choice is not yet used by anything.
 
 ## Next milestone
-**Currency setting** (spec 11.4), the first unblocked item: small and independent. Profile editing (S13) and S12 are BLOCKED on owner decisions or source material (below). Task 016 is verified locally.
+**Currency setting** (spec 11.4), the first unblocked item: small and independent. Profile editing (S13) and S12 are BLOCKED on owner decisions or source material (below). Task 016 is verified locally and in CI.
 
 ## After that, in order
 1. **Profile editing (S13 "viewable and editable").** The stored item exists, so an edit screen is possible. BLOCKED on one owner decision: edits to derived answers versus the workbook (see open decisions). `start_choice` is user-owned and can be edited directly.
