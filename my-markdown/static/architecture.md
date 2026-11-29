@@ -108,6 +108,7 @@ motion respected, no horizontal page scroll, offline-friendly (system fonts, no 
 transactions cannot span arbitrary async code. Settings are deliberately not part of `exportAll`.
 `batch` is all-or-nothing: if any operation is invalid or fails, nothing in the batch is written. Every storage
 failure rejects with a `StorageError` (an `Error`; the original IndexedDB error is its `cause`).
+Before any write, `batch` (and so `putItem` and `importAll`) checks every `put-item` against `src/domain/itemValidation.ts`: a text id, a non-empty text slug, a known type and a known status are required, or the whole batch is rejected with a `StorageError` that names the rule and never the data (Task 016, D-19).
 
 ## Workbooks (Task 005, first real workbook in Task 006)
 

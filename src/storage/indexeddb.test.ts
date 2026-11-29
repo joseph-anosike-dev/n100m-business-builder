@@ -707,3 +707,74 @@ describe('exportAll and importAll', () => {
     expect(await storage.listAttachments()).toEqual([]);
   });
 });
+
+// Task 016: the adapter refuses items the indexes cannot handle. A missing slug used to escape the
+// unique-slug index; an unknown type or status was stored but could never be found by a query.
+describe('item envelope rules', () => {
+  const SECRET = 'confidential-title-8812';
+  const broken: Record<string, (n: number) => Item> = {
+    'no slug': (n) => ({ ...item(n), slug: undefined }) as unknown as Item,
+    'empty slug': (n) => item(n, { slug: '' }),
+    'numeric slug': (n) => ({ ...item(n), slug: 5 }) as unknown as Item,
+    'no type': (n) => ({ ...item(n), type: undefined }) as unknown as Item,
+    'unknown type': (n) => item(n, { type: 'mystery' as Item['type'] }),
+    'inherited type name': (n) => item(n, { type: 'toString' as Item['type'] }),
+    'no status': (n) => ({ ...item(n), status: undefined }) as unknown as Item,
+    'unknown status': (n) => item(n, { status: 'done' as Item['status'] }),
+    'not an object': () => null as unknown as Item,
+  };
+
+  for (const [name, make] of Object.entries(broken)) {
+    it(`putItem rejects an item with ${name} and stores nothing`, async () => {
+      expect(await rejection(storage.putItem(make(1)))).toBeInstanceOf(StorageError);
+      expect(await storage.queryItems()).toEqual([]);
+    });
+
+    it(`a batch with ${name} in a later operation writes none of it`, async () => {
+      await storage.putItem(item(1));
+      await expect(
+        storage.batch([
+          { op: 'put-item', item: item(2) },
+          { op: 'put-attachment', attachment: attachment('a', 'x') },
+          { op: 'put-item', item: make(3) },
+        ]),
+      ).rejects.toBeInstanceOf(StorageError);
+      expect(ids(await storage.queryItems())).toEqual(['id-1']);
+      expect(await storage.listAttachments()).toEqual([]);
+    });
+
+    it(`importAll rejects a snapshot containing an item with ${name} and imports nothing`, async () => {
+      await expect(
+        storage.importAll({ items: [item(2), make(3)], attachments: [attachment('a', 'x')] }),
+      ).rejects.toBeInstanceOf(StorageError);
+      expect(await storage.queryItems()).toEqual([]);
+      expect(await storage.listAttachments()).toEqual([]);
+    });
+  }
+
+  it('leaves an existing item untouched when an invalid replacement is refused', async () => {
+    await storage.putItem(item(1, { title: 'Original' }));
+    await rejects(storage.putItem(item(1, { title: 'Replacement', slug: '' })));
+    expect((await storage.getItem('id-1'))?.title).toBe('Original');
+  });
+
+  it('names the problem without including stored data', async () => {
+    const error = (await rejection(
+      storage.putItem(item(1, { slug: '', title: SECRET, body: SECRET })),
+    )) as StorageError;
+    expect(error.message).toMatch(/slug/i);
+    expect(error.message).not.toContain(SECRET);
+  });
+
+  it('still accepts every known type and status', async () => {
+    const types: Item['type'][] = [
+      'business-profile', 'discovery-assessment', 'offer', 'lead-plan',
+      'money-model', 'roadmap', 'note', 'workbook-response',
+    ];
+    const statuses: Item['status'][] = ['not-started', 'in-progress', 'complete'];
+    let n = 0;
+    for (const type of types) for (const status of statuses) await storage.putItem(item(++n, { type, status }));
+    expect((await storage.queryItems()).length).toBe(types.length * statuses.length);
+    expect((await storage.queryItems({ type: 'note', status: 'complete' })).length).toBe(1);
+  });
+});

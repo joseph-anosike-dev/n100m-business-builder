@@ -415,3 +415,13 @@ Outstanding verification for Task 003:
 - The sheet-closing behaviour of Android back is still verified by hand only (see above).
 - The GitHub Actions run with the Task 003 "Unit tests" step was to be confirmed; the Task 004 tests run in the
   same step with no workflow change.
+
+## Task 016: stricter storage input rules
+
+Selected from the roadmap as the highest-priority unblocked item (data integrity; no source material or owner decision needed).
+
+- Added `src/domain/itemValidation.ts` (`ITEM_TYPES`, `ITEM_STATUSES`, `itemProblem`, `isStorableItem`).
+- `validateOps` in `src/storage/indexeddb.ts` now uses it for `put-item`. Rejection happens before a transaction starts, so a bad item anywhere in a batch or snapshot writes nothing.
+- Tests added: `src/domain/itemValidation.test.ts` and a new `item envelope rules` block in `src/storage/indexeddb.test.ts` (for each of nine broken-item shapes: `putItem`, a batch and `importAll` all reject and write nothing; existing item untouched; message has no stored data; all 24 type and status combinations still save and query).
+- Not done: backup and Markdown import were not refactored onto the shared lists; no scan or repair of already stored items.
+- Verification: sandbox had no `node_modules` or network. Only the new domain module was type-checked alone (clean) and exercised under Node. `npm run typecheck`, `npm test` and `npm run build` were NOT run; the owner must run them.

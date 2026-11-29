@@ -2,7 +2,7 @@
 
 The actual current condition of the project. Planned work is in `roadmap.md`, reasons for decisions in `decision-log.md`, per-task detail in `task-history.md` (archive). Where this file and the code disagree, the code wins; fix this file.
 
-**Position:** after Task 015 (S10 start choice), on top of Task 014 (stored Business Profile item) and the ASDOS documentation migration. Master Product Specification v0.3.1 (`../static/master-specification.md`).
+**Position:** after Task 016 (storage input rules), on top of Task 015 (S10 start choice), Task 014 (stored Business Profile item) and the ASDOS documentation migration. Master Product Specification v0.3.1 (`../static/master-specification.md`).
 
 ## Evidence levels used below
 - **Implemented:** the code exists.
@@ -16,6 +16,8 @@ The actual current condition of the project. Planned work is in `roadmap.md`, re
 - **Task 014 and this documentation migration (superseded by the Task 015 run above):** had not been run locally when written. Task 014 was run only in a stand-in runner (28 files, 573 tests, all passing except one path artefact of the runner); 14 new tests are expected to bring the real total to 31 files and 643 tests. Record the real result here after the owner runs the checks.
 - **GitHub Actions "Android debug APK":** green for commit `c7cd2fa` (Task 015), which includes the code of Tasks 009 to 014.
 
+- **Task 016 (storage input rules):** written in a sandbox with no `node_modules` and no network, so `npm run typecheck`, `npm test` and `npm run build` have **not been run** on this code. Only the new `src/domain/itemValidation.ts` was type-checked on its own (`tsc --strict`, clean) and its logic exercised under Node. The new adapter tests (against fake-indexeddb) and the whole suite are unrun; the owner must run the three commands and record the real totals here (expected: 33 files, previous 665 tests plus the new ones).
+
 ## What exists
 | Area | State | Evidence |
 |---|---|---|
@@ -28,6 +30,7 @@ The actual current condition of the project. Planned work is in `roadmap.md`, re
 | Business Profile screen (`/discovery/profile`), read-only, derived from the answers | Implemented | Tested (logic, views); not seen on a phone |
 | Stored `business-profile` item kept in sync with saved answers (Task 014) | Implemented | Tested (owner-run suite passed); hook wiring untested; not seen on a phone |
 | S10 start choice (`/discovery/start`; `fields.start_choice` on the stored profile item; Dashboard Start opens it, Continue and Review unchanged; reachable later from the Discovery page link) (Task 015) | Implemented | Logic, view and export round trip tested (owner-run suite passed); route component and hook untested (no DOM tests); owner confirmed the flow on a phone |
+| Storage item rules (Task 016): `put-item` in `batch`, `putItem` and `importAll` rejects an item with no id, no non-empty text slug, an unknown type or an unknown status, before any write, with a `StorageError` that names the rule and never the data (`src/domain/itemValidation.ts`, D-19) | Implemented | New tests written (adapter and domain); NOT YET RUN on a real toolchain |
 | Backup and restore (ZIP, settings card, safety copy before restore, 7-day reminder card, storage status card) | Implemented | Tested; owner-verified through Task 013 runs; phone behaviour of the share sheet and file picker not individually confirmed |
 | Markdown export (Obsidian-compatible ZIP, `Business-Profile/`, `Workbooks/`, `Notes/`, `_attachments/`, generated summaries) | Implemented | Tested; owner phone test good |
 | Markdown import (ZIP of notes or an export; skip / overwrite / keep both; safety copy; deflate ZIPs; stable ids; report) | Implemented | Tested; owner phone test good |
@@ -41,7 +44,7 @@ The actual current condition of the project. Planned work is in `roadmap.md`, re
 Vitest, `src/**/*.test.ts`, node environment (no DOM; views are rendered to static markup). Last owner-run total: 32 files, 665 tests. Not covered: React hooks and routed screens, the router, theme settings, DOM parts of `androidBack.ts`, real IndexedDB, any Android device behaviour.
 
 ## Known defects and limitations
-- **Storage input is not validated deeply.** `importAll` and `putItem` check structure only; a missing `slug`, unknown `type` or `status` is accepted (an item without a slug escapes the unique-slug index). The Markdown import validates items itself; the adapter does not. Open decision on where the rule belongs.
+- **Storage input is validated only for the envelope (Task 016).** The adapter now rejects a missing or empty slug, an unknown type or status and a missing id. It does not check `title`, `created`, `updated`, `fields`, `body`, `links` or `ai_assisted`; backup (`validItem`) and Markdown import still do their own fuller checks. The type and status lists exist in three places (`domain/itemValidation.ts`, `backup/backup.ts`, `import/markdownImport.ts`), each exhaustive, so a new type fails the type check in all three. Items already stored before Task 016 are not scanned or repaired; an old item with a bad slug stays readable and exportable but cannot be saved again.
 - **Device behaviour is unconfirmed** for: system-bar icon styles, safe-area handling on old WebViews, Android back from the profile, the file picker and share sheet in the WebView, compressed-ZIP unpacking (`DecompressionStream`, needs Chrome/WebView 80+).
 - **Android project was hand-written**, not generated; no Gradle wrapper is committed (local builds need Gradle 8.11.1 or `gradle wrapper --gradle-version 8.11.1` once in `android/`). App id `com.n100m.businessbuilder` and the launcher icon are placeholders. CI debug keys are generated per run, so successive CI APKs may not install over each other (uninstall first).
 - **Large data:** the whole archive and every unpacked file are held in memory for backup, export and import; large attachments and ZIPs and storage quota in the WebView are untested.
@@ -55,4 +58,5 @@ Vitest, `src/**/*.test.ts`, node environment (no DOM; views are rendered to stat
 - Visual colour review was done in a desktop browser only.
 
 ## Immediate next steps
-1. Nothing outstanding from Task 015. Continue with the next milestone in `roadmap.md`.
+1. Owner: run `npm run typecheck`, `npm test`, `npm run build` for Task 016 and record the real result under Latest verification.
+2. Then continue with the next milestone in `roadmap.md`.

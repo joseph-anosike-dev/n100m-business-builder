@@ -1,3 +1,4 @@
+import { itemProblem } from '../domain/itemValidation';
 import type { Item } from '../domain/types';
 import type {
   Attachment,
@@ -84,7 +85,9 @@ const hasId = (value: unknown): boolean =>
  * Check the whole batch before anything is written, so a malformed operation
  * is reported clearly and no transaction is even started. This is not the
  * atomicity guarantee (see IndexedDbStorage.write); it only gives clear
- * messages for the mistakes it can recognise.
+ * messages for the mistakes it can recognise. Items must have an id, a slug
+ * (otherwise they would escape the unique-slug index), and a known type and
+ * status (src/domain/itemValidation.ts); messages never contain item data.
  */
 function validateOps(ops: unknown): asserts ops is BatchOp[] {
   if (!Array.isArray(ops)) throw new StorageError('Invalid storage batch: expected a list of operations.');
@@ -94,9 +97,11 @@ function validateOps(ops: unknown): asserts ops is BatchOp[] {
     if (typeof op !== 'object' || op === null) throw bad('it is not an operation');
     const o = op as { op?: unknown; item?: unknown; attachment?: unknown; id?: unknown };
     switch (o.op) {
-      case 'put-item':
-        if (!hasId(o.item)) throw bad('put-item needs an item with a non-empty text id');
+      case 'put-item': {
+        const problem = itemProblem(o.item);
+        if (problem) throw bad(`put-item: ${problem}`);
         break;
+      }
       case 'put-attachment':
         if (!hasId(o.attachment)) throw bad('put-attachment needs an attachment with a non-empty text id');
         break;
