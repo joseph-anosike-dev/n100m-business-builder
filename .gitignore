@@ -24,4 +24,4 @@ android/app/src/main/res/xml/config.xml
 *.p12
 
 # Private Claude session prompt
-.claude-master-prompt.md
+my-markdown/.master-prompt.md
