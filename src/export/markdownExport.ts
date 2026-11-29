@@ -23,7 +23,8 @@ import { APP_VERSION } from '../appVersion';
 import type { Item, ItemStatus, ItemType } from '../domain/types';
 import { createZip, ZipError, type ZipFile } from '../backup/zip';
 import type { Attachment, StorageAdapter } from '../storage/types';
-import { buildProfile } from '../workbooks/profile';
+import { buildProfile, type Profile } from '../workbooks/profile';
+import { profileFromItem } from '../workbooks/profileItem';
 import { getWorkbook } from '../workbooks/registry';
 import { toYamlMapping, yamlDateTime } from './yaml';
 
@@ -151,14 +152,8 @@ function quote(text: string): string {
     .join('\n');
 }
 
-/** Readable Markdown for a saved workbook, from the registered definition. Undefined if it is not one the app knows. */
-function workbookSummary(item: Item): string | undefined {
-  if (item.type !== 'workbook-response') return undefined;
-  const workbookId = item.fields.workbookId;
-  const def = typeof workbookId === 'string' ? getWorkbook(workbookId) : undefined;
-  if (!def) return undefined;
-  const profile = buildProfile(def, item.fields.answers);
-  const out: string[] = [`# ${def.title}`, '', `*${STATUS_WORDS[profile.status]}. ${profile.answered} of ${profile.total} questions answered.*`];
+function renderProfile(title: string, profile: Profile): string {
+  const out: string[] = [`# ${title}`, '', `*${STATUS_WORDS[profile.status]}. ${profile.answered} of ${profile.total} questions answered.*`];
   for (const section of profile.sections) {
     out.push('', `## ${section.title}`);
     for (const entry of section.entries) {
@@ -167,6 +162,22 @@ function workbookSummary(item: Item): string | undefined {
     }
   }
   return out.join('\n');
+}
+
+/**
+ * Readable Markdown for a saved workbook (from the registered definition) or for the stored Business Profile
+ * (from its own fields). Undefined for anything else, or if it is not one the app knows.
+ */
+function workbookSummary(item: Item): string | undefined {
+  if (item.type === 'business-profile') {
+    const stored = profileFromItem(item);
+    return stored && stored.sections.length > 0 ? renderProfile(item.title || 'Business Profile', stored) : undefined;
+  }
+  if (item.type !== 'workbook-response') return undefined;
+  const workbookId = item.fields.workbookId;
+  const def = typeof workbookId === 'string' ? getWorkbook(workbookId) : undefined;
+  if (!def) return undefined;
+  return renderProfile(def.title, buildProfile(def, item.fields.answers));
 }
 
 function frontmatter(item: Item): string {

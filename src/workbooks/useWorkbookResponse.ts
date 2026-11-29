@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getStorage } from '../storage';
 import { sanitizeAnswers, withAnswer } from './answers';
+import { DISCOVERY_WORKBOOK } from './discoveryStatus';
+import { syncProfileItem } from './profileItem';
 import { loadResponse, saveResponse } from './responseStore';
 import { ResponseSaver, flushOnLifecycle, whenSavesSettled, type SaveState } from './saver';
 import { clearUnsaved, getUnsaved, recordUnsaved } from './unsavedStore';
@@ -31,6 +33,9 @@ export function useWorkbookResponse(def: WorkbookDefinition) {
       save: async (a) => {
         const status = await saveResponse(getStorage(), def, a);
         clearUnsaved(def.id);
+        // Keep the stored Business Profile in step. The answers are already safe, so a failure here must not
+        // turn a successful save into an error; the Dashboard re-checks the profile each time it is shown.
+        if (def.id === DISCOVERY_WORKBOOK.id) await syncProfileItem(getStorage(), def).catch(() => undefined);
         return status;
       },
       onState: setSaveState,
