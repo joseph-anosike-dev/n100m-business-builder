@@ -29,12 +29,20 @@ Significant product, architectural and technical decisions with reasons and cons
 
 **D-20 Currency is a display preference stored as a setting; it never converts.** Decided for the behaviour (spec 11.4), Provisional for the list (Task 017). Setting key `currency` holds a code from a fixed list of 8 (NGN default; USD, GBP, EUR, GHS, KES, ZAR, CAD). Invalid or missing stored values fall back to NGN. `formatAmount(amount, code)` is the one display helper and never throws. Settings are outside backup and export (existing rule), so the choice is per installation. The Self-Assessment's start-up capital ranges stay naira: they are fixed buckets with stable values, and changing the symbol would silently change their meaning, which spec 11.4 forbids. Consequence: when the first amount field is built it must store `{ amount, currency }` with the code in force at entry (spec 11.4) and use `formatAmount` for display. The list of currencies awaits the owner's confirmation.
 
+**D-21 Mobile "More" is a fifth bottom-bar item (spec D14, option 1).** Decided by the owner, 2026-11-30; not yet built. More holds Scaling Roadmap, My Business, Knowledge Library and Settings. The interim top-bar More button of D-13 is to be removed so there is one entry point. Supersedes D-13 once built. Note: the specification (5.3, table row D14, section 22) still says Open; update it in the next specification revision. Not to be confused with D-14 in this log (Capacitor).
+
+**D-22 Profile editing splits by kind of field (spec S13).** Decided by the owner, 2026-11-30; not yet built. Answer-based fields are edited on the profile and written back to the workbook answers (one truth). Non-derived fields (for example `start_choice`, notes) are edited directly on the stored profile item. Consequence: the edit screen needs a clear map of which profile fields are derived and which are direct; `syncProfileItem` must keep preserving the direct ones. Refines D-04.
+
+**D-23 S12 and "Recommended next" are on hold until files are discussed.** Decided by the owner, 2026-11-30. The first step, when the owner is ready, is to discuss how files are uploaded and used (and the bundling-permission question, spec 1.3 and 22). Path and result rules come only after that, from the owner's material. Nothing is invented meanwhile.
+
+**D-24 Visual direction is Open.** The owner finds the current look generic and says the palette alone does not change that (2026-11-30). To be agreed in conversation before any restyle. D-12 (the eight palette colours) stands; the open question is layout, type, shape, density, tone and personality. Provisional until the owner agrees a direction.
+
 ## Architecture and tooling
 **D-11 Stack.** Decided (Task 001). React 19, strict TypeScript, Vite 7, plain CSS tokens, an in-repo hash router; runtime dependencies are `react` and `react-dom` plus Capacitor. Reason: smallest thing that works offline in a WebView; fewer moving parts to maintain.
 
 **D-12 Brand palette only.** Decided (Task 001.1). Eight official values, declared once in `src/styles/tokens.css`; components use semantic tokens. No `color-mix()` (older Android WebViews).
 
-**D-13 Mobile navigation.** Bottom bar of Dashboard, Offers, Leads, Models; Discovery from the Dashboard card; interim "More" button in the top bar for the rest. Provisional (D14 open, Task 001). Switching to a fifth tab is a one-line change.
+**D-13 Mobile navigation.** Bottom bar of Dashboard, Offers, Leads, Models; Discovery from the Dashboard card; interim "More" button in the top bar for the rest. Provisional (Task 001). D14 was decided on 2026-11-30 in favour of a fifth bottom-bar item: see D-21.
 
 **D-14 Capacitor 7, debug APK only, standard debug keystore.** Decided (Tasks 002, 007 reset). App id `com.n100m.businessbuilder` is a placeholder; changing it later means a new app identity on devices. A custom persistent debug-signing system (Tasks 004.2 and 007) was built and then removed because it needed repository secrets and was brittle. Consequence: successive CI APKs may not install over each other.
 

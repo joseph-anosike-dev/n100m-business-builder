@@ -48,6 +48,7 @@ The actual current condition of the project. Planned work is in `roadmap.md`, re
 Vitest, `src/**/*.test.ts`, node environment (no DOM; views are rendered to static markup). Last owner-run total: 36 files, 731 tests. Not covered: React hooks and routed screens, the router, theme settings, DOM parts of `androidBack.ts`, real IndexedDB, any Android device behaviour.
 
 ## Known defects and limitations
+- **The look is felt to be generic (owner, 2026-11-30).** Palette changes alone are not wanted. Direction to be discussed before any restyle (D-24).
 - **Currency setting (Task 017) has no consumer yet.** Nothing stores or shows an amount, so the setting only changes the example line in Settings. The Business Self-Assessment's start-up capital ranges are fixed naira labels (they are range buckets, not amounts, and re-labelling them in another currency would change their meaning); the Settings help text says so. Settings are not in backup or export (by design, architecture Storage), so the currency choice is not carried by a restore or an import. The list of 8 currencies is the implementer's choice, not from the specification. `formatAmount` uses the platform `Intl`; symbols (for example `GH₵`, `KES 2,500`, `R 2,500`) vary by WebView and were checked only in Node 22.
 - **Storage input is validated only for the envelope (Task 016).** The adapter now rejects a missing or empty slug, an unknown type or status and a missing id. It does not check `title`, `created`, `updated`, `fields`, `body`, `links` or `ai_assisted`; backup (`validItem`) and Markdown import still do their own fuller checks. The type and status lists exist in three places (`domain/itemValidation.ts`, `backup/backup.ts`, `import/markdownImport.ts`), each exhaustive, so a new type fails the type check in all three. Items already stored before Task 016 are not scanned or repaired; an old item with a bad slug stays readable and exportable but cannot be saved again.
 - **Device behaviour is unconfirmed** for: system-bar icon styles, safe-area handling on old WebViews, Android back from the profile, the file picker and share sheet in the WebView, compressed-ZIP unpacking (`DecompressionStream`, needs Chrome/WebView 80+).
@@ -63,5 +64,6 @@ Vitest, `src/**/*.test.ts`, node environment (no DOM; views are rendered to stat
 - Visual colour review was done in a desktop browser only.
 
 ## Immediate next steps
-1. Owner: try Settings > Currency on a phone (choose a currency, close and reopen the app, check it is kept) and confirm the CI APK is green.
-2. Then continue with the next milestone in `roadmap.md`. Both remaining candidates are blocked on owner decisions or source material, so ask the owner first.
+**Owner decisions of 2026-11-30 come first. Read "NEXT ACTION" in `roadmap.md` and D-21 to D-24 in `decision-log.md` before doing anything else.** In short: (1) discuss styling with the owner, no redesign yet; (2) build the fifth bottom-bar More item and remove the top-bar button; (3) build profile editing split by kind of field; (4) S12 stays on hold until the file-upload discussion.
+
+Still owed by the owner from Task 017: try Settings > Currency on a phone (choose a currency, close and reopen the app, check it is kept) and confirm the CI APK is green.
