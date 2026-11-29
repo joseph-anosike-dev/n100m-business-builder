@@ -426,3 +426,12 @@ Selected from the roadmap as the highest-priority unblocked item (data integrity
 - Not done: backup and Markdown import were not refactored onto the shared lists; no scan or repair of already stored items.
 - Verification: written in a sandbox with no `node_modules` or network (only the domain module was type-checked alone). The owner then ran the real checks on commit `8251a9b`: `npm run typecheck` clean, `npm test` 33 files and 709 tests passed, `npm run build` succeeded (Vite 7.3.8, 115 modules).
 - Final state: `0989016` on `main`, local equals `origin/main`. Owner re-ran the three checks on it (709 tests passing) and GitHub Actions "Android debug APK" was green for `82650d4`, `2a65e69` and `0989016`. `README.md` was found saved as UTF-16 (git showed it as binary) and was converted to UTF-8; it was the only such file in the project.
+
+## Task 017: Currency setting
+
+Selected because it was the only unblocked item in `roadmap.md` (profile editing, S12 and D14 wait on the owner or source material). Addresses spec 11.4, D9, section 16 (Settings > General).
+
+- Added `src/domain/currency.ts` (code list, `isCurrencyCode`, `formatAmount`), `src/settings/currencySetting.ts` (pure load and save over `getSetting` and `putSetting`), `src/settings/currency.tsx` (`CurrencyProvider`, `useCurrency`), `src/settings/CurrencyField.tsx` (presentation). `App.tsx` mounts the provider; `Settings.tsx` shows the control in the General card and no longer says currency is coming.
+- Tests added (owner-run, passing): `src/domain/currency.test.ts`, `src/settings/currencySetting.test.ts` (including a round trip through `IndexedDbStorage` on fake-indexeddb, and a check that saving a currency changes neither the workspace export nor a stored amount), `src/settings/currencyField.test.ts`.
+- Not done: no screen stores or shows an amount yet, so there is no consumer; workbook naira labels unchanged (D-20); currency not in backup or export; no DOM test of the provider.
+- Verification: sandbox only, no `node_modules`, no network. Pure modules type-checked with `tsc --strict` and the formatter run in Node 22. The owner then ran the real checks: typecheck clean, 36 files and 731 tests passed, build succeeded (119 modules).

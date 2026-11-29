@@ -24,7 +24,7 @@ src/
   components/   Shared UI: Icon, PageHeader, EmptyState
   domain/       Item envelope types (spec 11)
   pages/        One file per screen. Unbuilt modules use Placeholder
-  settings/     Theme preference (stored via the storage layer); Backup, Export and Storage cards
+  settings/     Theme and currency preferences (stored via the storage layer); Backup, Export and Storage cards
   export/       Obsidian Markdown export (yaml writer, ZIP builder)
   storage/      StorageAdapter interface + IndexedDB implementation
   styles/       tokens.css (design tokens), base.css, shell.css, components.css
@@ -133,7 +133,7 @@ Code lives in `src/workbooks/`. A workbook is plain data; the engine renders, va
 
 **Adding a workbook.** Create `src/workbooks/definitions/<name>.ts` exporting a `WorkbookDefinition`, add it to `WORKBOOKS` in `registry.ts`, and run the tests. Never rename a field id or option value once released; saved answers use them as keys.
 
-**Registered workbooks (Task 006).** `WORKBOOKS` holds one workbook: `business-self-assessment` (`definitions/businessSelfAssessment.ts`), at `#/discovery/business-self-assessment`. It has four sections (Personal Background, Resources, Preferences and Constraints, Self-Assessment Summary), 22 fields and three required fields (`skills`, `startupCapital`, `limitations`). Startup capital is a single-select of naira ranges (the currency setting is not built yet, so the symbol is fixed in the labels). The summary section is written by the user; nothing is generated from earlier answers. The original demo (`definitions/businessSelfCheck.ts`, id `business-self-check`) is **not registered**: users cannot reach it. The file is kept only as a fixture for the engine tests. Any response saved for it stays in storage as `workbook-response:business-self-check`; it is never read, changed or deleted by the app, and the new workbook uses a different id and slug, so the two cannot collide. If the demo should be removed from storage entirely, that needs a deliberate migration; none exists.
+**Registered workbooks (Task 006).** `WORKBOOKS` holds one workbook: `business-self-assessment` (`definitions/businessSelfAssessment.ts`), at `#/discovery/business-self-assessment`. It has four sections (Personal Background, Resources, Preferences and Constraints, Self-Assessment Summary), 22 fields and three required fields (`skills`, `startupCapital`, `limitations`). Startup capital is a single-select of naira ranges; the symbol is fixed in the labels and does not follow the currency setting (D-20). The summary section is written by the user; nothing is generated from earlier answers. The original demo (`definitions/businessSelfCheck.ts`, id `business-self-check`) is **not registered**: users cannot reach it. The file is kept only as a fixture for the engine tests. Any response saved for it stays in storage as `workbook-response:business-self-check`; it is never read, changed or deleted by the app, and the new workbook uses a different id and slug, so the two cannot collide. If the demo should be removed from storage entirely, that needs a deliberate migration; none exists.
 
 ## Business Profile (Task 009)
 
@@ -174,6 +174,10 @@ Code lives in `src/workbooks/`. A workbook is plain data; the engine renders, va
 - **Report.** Created, updated, skipped, unchanged, copies, renamed, attachments, ignored files, notices, and unresolved links (notes, files, item ids; first 100 listed, all counted).
 - **UI.** `settings/ImportSection.tsx` (container) and `ImportSectionView.tsx` (presentation) on the Settings screen, between Export and Storage. It reuses the `wb-options` and `wb-banner` styles; no new CSS.
 - **Not built:** merging two versions of one note, importing tags, Obsidian canvas files, password-protected or ZIP64 archives, a progress bar for very large ZIPs (the whole archive is held in memory, as for backups).
+
+## Currency setting (Task 017)
+
+A display preference, setting key `currency` (a code from `CURRENCIES` in `src/domain/currency.ts`, default NGN). `settings/currencySetting.ts` loads and saves it over `getSetting` / `putSetting`; an unknown or unreadable value gives NGN and an unknown code is refused on save. `settings/currency.tsx` holds it in React context (`CurrencyProvider` in `App.tsx`, `useCurrency`); `settings/CurrencyField.tsx` is the Settings control. `formatAmount(amount, code)` is the display helper (platform `Intl`, never throws). Settings are not in backup or export. Amounts must be stored with their own code (spec 11.4) and are never converted when the setting changes. Nothing stores an amount yet.
 
 ## Known limitations
 

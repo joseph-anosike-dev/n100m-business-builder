@@ -2,6 +2,8 @@ import { PageHeader } from '../components/PageHeader';
 import { BackupSection } from '../settings/BackupSection';
 import { ExportSection } from '../settings/ExportSection';
 import { ImportSection } from '../settings/ImportSection';
+import { CurrencyFieldView } from '../settings/CurrencyField';
+import { useCurrency } from '../settings/currency';
 import { StorageStatusCard } from '../settings/StorageStatusCard';
 import { useTheme, type ThemePreference } from '../settings/theme';
 
@@ -13,9 +15,10 @@ const THEMES: { value: ThemePreference; label: string }[] = [
 
 export function Settings() {
   const { preference, setPreference } = useTheme();
+  const { currency, setCurrency } = useCurrency();
   return (
     <div className="page">
-      <PageHeader title="Settings" description="Appearance, backup, import and export." />
+      <PageHeader title="Settings" description="Appearance, currency, backup, import and export." />
 
       <section className="card" aria-labelledby="general-title">
         <h2 id="general-title" className="card__title">
@@ -38,6 +41,7 @@ export function Settings() {
             ))}
           </div>
         </fieldset>
+        <CurrencyFieldView value={currency} onChange={setCurrency} />
       </section>
 
       <BackupSection />
@@ -49,7 +53,7 @@ export function Settings() {
       <StorageStatusCard />
 
       <p className="muted">
-        Currency and AI options will be added in later releases.
+        AI options will be added in a later release.
       </p>
     </div>
   );

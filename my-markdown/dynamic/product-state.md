@@ -2,7 +2,7 @@
 
 The actual current condition of the project. Planned work is in `roadmap.md`, reasons for decisions in `decision-log.md`, per-task detail in `task-history.md` (archive). Where this file and the code disagree, the code wins; fix this file.
 
-**Position:** after Task 016 (storage input rules), on top of Task 015 (S10 start choice), Task 014 (stored Business Profile item) and the ASDOS documentation migration. Master Product Specification v0.3.1 (`../static/master-specification.md`).
+**Position:** after Task 017 (currency setting), on top of Task 016 (storage input rules), Task 015 (S10 start choice), Task 014 (stored Business Profile item) and the ASDOS documentation migration. Master Product Specification v0.3.1 (`../static/master-specification.md`).
 
 ## Evidence levels used below
 - **Implemented:** the code exists.
@@ -17,6 +17,9 @@ The actual current condition of the project. Planned work is in `roadmap.md`, re
 - **GitHub Actions "Android debug APK":** green for the three most recent pushes, `82650d4`, `2a65e69` and `0989016` (owner-run `gh run list`, 2026-11-29). These contain the Task 016 code, so Task 016 is deployed as a debug APK build. No run was listed for `8251a9b` itself. Earlier: green for `c7cd2fa` (Task 015).
 
 - **Owner machine, Task 016 (storage input rules), commit `8251a9b`, 2026-11-29:** `npm run typecheck` clean, `npm test` 33 files and 709 tests passed (Vitest 4.1.12; 44 more than the 665 before), `npm run build` succeeded (Vite 7.3.8, 115 modules). Pushed to `main`. Re-run on the final tree (`0989016`, 2026-11-29, after three docs-only commits): typecheck clean, 33 files and 709 tests passed, build succeeded (115 modules), working tree identical to `origin/main`.
+
+## Task 017 verification (currency setting)
+- **Owner machine, 2026-11-29:** `npm run typecheck` clean, `npm test` 36 files and 731 tests passed (Vitest 4.1.12; 22 more than the 709 before), `npm run build` succeeded (Vite 7.3.8, 119 modules). Not yet confirmed: Settings > Currency on a phone (choose a currency, close and reopen the app, check it is kept) and the GitHub Actions debug APK for this commit.
 
 ## What exists
 | Area | State | Evidence |
@@ -37,13 +40,15 @@ The actual current condition of the project. Planned work is in `roadmap.md`, re
 | Android: Capacitor 7 project, GitHub Actions debug APK, back-button handling | Implemented | APK from early tasks tried on a phone; later builds not confirmed |
 | Offers, Leads, Models, Roadmap, My Business, Library | Placeholder screens only | n/a |
 | Dashboard "Recommended next" and "Continue where you left off" | Static placeholders | n/a |
-| Currency setting, AI, S12 Discovery result, profile editing | Not built | n/a |
+| Currency setting (Task 017): `currency` setting (code, default NGN) chosen in Settings > General; `CurrencyProvider` / `useCurrency`; `formatAmount` display helper; 8 codes (NGN, USD, GBP, EUR, GHS, KES, ZAR, CAD) (`src/domain/currency.ts`, `src/settings/`) | Implemented | Tested (owner-run suite passed); provider and Settings wiring untested (no DOM tests); not seen on a phone |
+| AI, S12 Discovery result, profile editing | Not built | n/a |
 | Any use of the start choice (recommended path, result rules, Roadmap stage) | Not built; the choice is stored only | n/a |
 
 ## Test suite
-Vitest, `src/**/*.test.ts`, node environment (no DOM; views are rendered to static markup). Last owner-run total: 33 files, 709 tests. Not covered: React hooks and routed screens, the router, theme settings, DOM parts of `androidBack.ts`, real IndexedDB, any Android device behaviour.
+Vitest, `src/**/*.test.ts`, node environment (no DOM; views are rendered to static markup). Last owner-run total: 36 files, 731 tests. Not covered: React hooks and routed screens, the router, theme settings, DOM parts of `androidBack.ts`, real IndexedDB, any Android device behaviour.
 
 ## Known defects and limitations
+- **Currency setting (Task 017) has no consumer yet.** Nothing stores or shows an amount, so the setting only changes the example line in Settings. The Business Self-Assessment's start-up capital ranges are fixed naira labels (they are range buckets, not amounts, and re-labelling them in another currency would change their meaning); the Settings help text says so. Settings are not in backup or export (by design, architecture Storage), so the currency choice is not carried by a restore or an import. The list of 8 currencies is the implementer's choice, not from the specification. `formatAmount` uses the platform `Intl`; symbols (for example `GH₵`, `KES 2,500`, `R 2,500`) vary by WebView and were checked only in Node 22.
 - **Storage input is validated only for the envelope (Task 016).** The adapter now rejects a missing or empty slug, an unknown type or status and a missing id. It does not check `title`, `created`, `updated`, `fields`, `body`, `links` or `ai_assisted`; backup (`validItem`) and Markdown import still do their own fuller checks. The type and status lists exist in three places (`domain/itemValidation.ts`, `backup/backup.ts`, `import/markdownImport.ts`), each exhaustive, so a new type fails the type check in all three. Items already stored before Task 016 are not scanned or repaired; an old item with a bad slug stays readable and exportable but cannot be saved again.
 - **Device behaviour is unconfirmed** for: system-bar icon styles, safe-area handling on old WebViews, Android back from the profile, the file picker and share sheet in the WebView, compressed-ZIP unpacking (`DecompressionStream`, needs Chrome/WebView 80+).
 - **Android project was hand-written**, not generated; no Gradle wrapper is committed (local builds need Gradle 8.11.1 or `gradle wrapper --gradle-version 8.11.1` once in `android/`). App id `com.n100m.businessbuilder` and the launcher icon are placeholders. CI debug keys are generated per run, so successive CI APKs may not install over each other (uninstall first).
@@ -58,4 +63,5 @@ Vitest, `src/**/*.test.ts`, node environment (no DOM; views are rendered to stat
 - Visual colour review was done in a desktop browser only.
 
 ## Immediate next steps
-1. Nothing outstanding from Task 016. Continue with the next milestone in `roadmap.md` (Currency setting).
+1. Owner: try Settings > Currency on a phone (choose a currency, close and reopen the app, check it is kept) and confirm the CI APK is green.
+2. Then continue with the next milestone in `roadmap.md`. Both remaining candidates are blocked on owner decisions or source material, so ask the owner first.
