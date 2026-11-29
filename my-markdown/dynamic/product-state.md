@@ -12,9 +12,9 @@ The actual current condition of the project. Planned work is in `roadmap.md`, re
 
 ## Latest verification
 - **Owner machine, Task 013 (commit `6ff5828`):** `npm run typecheck` clean, `npm test` 30 files and 629 tests passed (Vitest 4.1.12), `npm run build` succeeded (Vite 7.3.8). Owner-reported phone test of Markdown export, import and re-import: good.
-- **Owner machine, Task 015 (S10 start choice), 2026-11-29:** `npm run typecheck` clean, `npm test` 32 files and 665 tests passed (Vitest 4.1.12), `npm run build` succeeded (Vite 7.3.8, 114 modules). This also covers Task 014 and the documentation migration, whose code was in the same tree. Earlier sandbox-only runs (a stand-in runner, a partial `tsc`, a headless-browser check of S10 at 360 and 820 px) are superseded by this. **Not yet confirmed:** S10 on a phone, and the GitHub Actions debug APK.
+- **Owner machine, Task 015 (S10 start choice), 2026-11-29:** `npm run typecheck` clean, `npm test` 32 files and 665 tests passed (Vitest 4.1.12), `npm run build` succeeded (Vite 7.3.8, 114 modules). This also covers Task 014 and the documentation migration, whose code was in the same tree. Earlier sandbox-only runs (a stand-in runner, a partial `tsc`, a headless-browser check of S10 at 360 and 820 px) are superseded by this. **Owner-confirmed afterwards (commit `c7cd2fa`):** the S10 start choice works on a phone, and the GitHub Actions "Android debug APK" workflow is green. Details of what was tried on the phone were not itemised, so treat anything beyond the S10 flow as still unconfirmed.
 - **Task 014 and this documentation migration (superseded by the Task 015 run above):** had not been run locally when written. Task 014 was run only in a stand-in runner (28 files, 573 tests, all passing except one path artefact of the runner); 14 new tests are expected to bring the real total to 31 files and 643 tests. Record the real result here after the owner runs the checks.
-- **GitHub Actions "Android debug APK":** last confirmed green long ago; not confirmed for Tasks 009 to 014.
+- **GitHub Actions "Android debug APK":** green for commit `c7cd2fa` (Task 015), which includes the code of Tasks 009 to 014.
 
 ## What exists
 | Area | State | Evidence |
@@ -27,7 +27,7 @@ The actual current condition of the project. Planned work is in `roadmap.md`, re
 | Dashboard Discovery card (Start / Continue / Review) | Implemented | Tested (pure logic and views) |
 | Business Profile screen (`/discovery/profile`), read-only, derived from the answers | Implemented | Tested (logic, views); not seen on a phone |
 | Stored `business-profile` item kept in sync with saved answers (Task 014) | Implemented | Tested (owner-run suite passed); hook wiring untested; not seen on a phone |
-| S10 start choice (`/discovery/start`; `fields.start_choice` on the stored profile item; Dashboard Start opens it, Continue and Review unchanged; reachable later from the Discovery page link) (Task 015) | Implemented | Logic, view and export round trip tested (owner-run suite passed); route component and hook untested (no DOM tests); not seen on a phone |
+| S10 start choice (`/discovery/start`; `fields.start_choice` on the stored profile item; Dashboard Start opens it, Continue and Review unchanged; reachable later from the Discovery page link) (Task 015) | Implemented | Logic, view and export round trip tested (owner-run suite passed); route component and hook untested (no DOM tests); owner confirmed the flow on a phone |
 | Backup and restore (ZIP, settings card, safety copy before restore, 7-day reminder card, storage status card) | Implemented | Tested; owner-verified through Task 013 runs; phone behaviour of the share sheet and file picker not individually confirmed |
 | Markdown export (Obsidian-compatible ZIP, `Business-Profile/`, `Workbooks/`, `Notes/`, `_attachments/`, generated summaries) | Implemented | Tested; owner phone test good |
 | Markdown import (ZIP of notes or an export; skip / overwrite / keep both; safety copy; deflate ZIPs; stable ids; report) | Implemented | Tested; owner phone test good |
@@ -55,5 +55,4 @@ Vitest, `src/**/*.test.ts`, node environment (no DOM; views are rendered to stat
 - Visual colour review was done in a desktop browser only.
 
 ## Immediate next steps
-1. Owner: look at the S10 screen on a phone (Dashboard, Start Discovery), commit and push, confirm the debug APK workflow is green, then note both under "Latest verification" above.
-2. Then the next milestone in `roadmap.md`.
+1. Nothing outstanding from Task 015. Continue with the next milestone in `roadmap.md`.
