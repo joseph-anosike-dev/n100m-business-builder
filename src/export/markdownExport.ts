@@ -217,12 +217,21 @@ export async function buildMarkdownExport(
 
   const attachmentNames = new NameBook();
   const attachmentFiles = [...snapshot.attachments]
-    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+    // Name, size and owner first, id last: ids are not the same after an import (they are derived from content
+    // there), so ordering by id alone could swap which of two same-named files gets the -2 on a second export.
+    .sort((a, b) => {
+      const key = (x: Attachment) => `${x.filename}\u0000${String(x.size).padStart(16, '0')}\u0000${x.ownerId ?? ''}\u0000${x.id}`;
+      const ka = key(a);
+      const kb = key(b);
+      return ka < kb ? -1 : ka > kb ? 1 : 0;
+    })
     .map((a) => {
       const { stem, ext } = splitExtension(a.filename);
       const name = attachmentNames.claim(sanitizeStem(stem, 'attachment'), ext) + ext;
       return { attachment: a, name };
-    });
+    })
+    // Listed (and written) in name order, so the archive does not depend on how the names were handed out.
+    .sort((x, y) => (x.name < y.name ? -1 : x.name > y.name ? 1 : 0));
   const attachmentsByOwner = new Map<string, string[]>();
   for (const { attachment, name } of attachmentFiles) {
     if (attachment.ownerId === undefined || !stemById.has(attachment.ownerId)) continue;

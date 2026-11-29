@@ -1,6 +1,7 @@
 import { PageHeader } from '../components/PageHeader';
 import { BackupSection } from '../settings/BackupSection';
 import { ExportSection } from '../settings/ExportSection';
+import { ImportSection } from '../settings/ImportSection';
 import { StorageStatusCard } from '../settings/StorageStatusCard';
 import { useTheme, type ThemePreference } from '../settings/theme';
 
@@ -43,10 +44,12 @@ export function Settings() {
 
       <ExportSection />
 
+      <ImportSection />
+
       <StorageStatusCard />
 
       <p className="muted">
-        Currency, Markdown import and AI options will be added in later releases.
+        Currency and AI options will be added in later releases.
       </p>
     </div>
   );

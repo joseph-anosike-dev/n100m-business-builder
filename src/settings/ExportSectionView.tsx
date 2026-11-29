@@ -28,8 +28,8 @@ export function ExportSectionView({ status, onExport }: ExportSectionViewProps) 
         editor. This keeps your work usable outside the app.
       </p>
       <p className="muted">
-        <strong>This is not a backup.</strong> It cannot be restored into the app yet. Use Back up now to protect your
-        data.
+        <strong>This is not a backup.</strong> You can bring it back with Import Markdown, but Back up now is what
+        protects your data.
       </p>
       <div className="backup__actions">
         <button type="button" className="btn" onClick={onExport} disabled={busy}>

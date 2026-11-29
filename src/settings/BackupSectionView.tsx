@@ -80,7 +80,7 @@ export function BackupSectionView(p: BackupSectionViewProps) {
       {p.safetyCopy && p.onRestoreSafetyCopy ? (
         <div>
           <p className="muted">
-            <strong>Safety copy:</strong> before your last restore, the app saved a copy of what was here on{' '}
+            <strong>Safety copy:</strong> before your last restore or import, the app saved a copy of what was here on{' '}
             {formatWhen(p.safetyCopy.created)} ({plural(p.safetyCopy.counts.items, 'item', 'items')}). You can put those
             versions back. Anything added since then is kept.
           </p>

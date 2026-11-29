@@ -155,13 +155,28 @@ Code lives in `src/workbooks/`. A workbook is plain data; the engine renders, va
 - **Read-only.** The export writes nothing to storage and does not touch `lastBackupAt`; it is not a backup (spec 14.5 says backup and export are one ZIP; Task 010 built a separate backup format and that is kept). One unwritable item is skipped and reported; it never blocks the rest.
 - **Delivery and UI.** `native/deliverFile.ts` is reused (new optional `dialogTitle`). `settings/ExportSection.tsx` (container) and `ExportSectionView.tsx` (presentation) are on the Settings screen.
 - **App version.** `src/appVersion.ts` (`APP_VERSION`) feeds the manifest; a test keeps it equal to `package.json`.
-- **Not built:** import (spec 14.4, next task), tags, compression, tables and calculated fields (those item shapes do not exist yet).
+- **Attachment order (Task 013).** Attachments are named in order of file name, size, owner, then id, and listed in name order, so names and the archive do not depend on ids (which differ after an import).
+- **Not built:** tags, compression, tables and calculated fields (those item shapes do not exist yet). Import was added in Task 013.
+
+## Markdown import (Task 013)
+
+`src/import/` holds the logic, with no React and no Capacitor. It is the reverse of the export (spec 14.4, J7) and works in three separate steps so the screen can show the effect before anything changes.
+
+- **`parseMarkdownZip`** (pure) reads the ZIP with `readZipAsync` (new in `backup/zip.ts`: also unpacks deflate entries through the platform `DecompressionStream`, with per-file and total size limits and a check that a file is not larger than its header says; the synchronous `readZip` is unchanged and still stored-only). It finds the package root from `_n100m/manifest.json` (an export from this app) or strips the single folder a vault was zipped from. Hidden paths (`.obsidian`, `.trash`, `__MACOSX`, `Thumbs.db`) are ignored. A backup ZIP is refused with a pointer to Restore. A file whose frontmatter has an `id` and a known `type` is an **item**; every other `.md` is a plain **note** (type `note`, status `complete`, id derived from its path, original path in `fields.source_path`, parsed frontmatter in `fields.frontmatter`, or the whole file kept as text if the YAML cannot be read). Two files with one id: the second becomes a plain note.
+- **`yamlRead.ts`** is the YAML reader (the writer stays in `export/yaml.ts`). It reads block and one-line collections, quoted and plain scalars, `|` and `>` text, comments and continued plain text; dates stay strings. Anchors, aliases, tags, tabs and multi-line quoted text are rejected, which is always safe because the note is then kept as text.
+- **Generated block.** Text between `GENERATED_START` and `GENERATED_END` is dropped; only the `## Attachments` embeds in it are read, to restore which item owns which file. Text added after the block is kept. This is what makes export, import, export give byte-identical archives (tested).
+- **`describeImport`** (pure) counts notes that are new, identical to what is saved, or different (conflicts). **`planImport`** decides the writes for a conflict choice (`skip`, `overwrite`, `keep-both`). Identical content is never a conflict, so the same ZIP can be imported twice. A saved item with the same id but another type is never overwritten (kept as a copy). Slugs are made unique (case-insensitive) with `-2`, `-3`.
+- **Stable ids (`hash.ts`).** Pure-JS SHA-256 (no `crypto.subtle`, which needs a secure context). Plain note id = hash of its path; attachment id = hash of owner id, file name and bytes, and an attachment is also treated as present if a saved one has the same owner and identical bytes. Importing again therefore updates instead of duplicating. "Keep both" copies get random ids.
+- **`runMarkdownImport`** reads the workspace, plans, and only if something must be written saves the safety copy (`saveSafetyCopy`, extracted from `restoreBackup` in `backup/backup.ts`, same setting, same single latest copy) and calls `importAll` once (atomic, additive). Nothing is deleted. It writes no setting other than the safety copy (not `lastBackupAt`). Errors are `ImportError` with safe messages.
+- **Report.** Created, updated, skipped, unchanged, copies, renamed, attachments, ignored files, notices, and unresolved links (notes, files, item ids; first 100 listed, all counted).
+- **UI.** `settings/ImportSection.tsx` (container) and `ImportSectionView.tsx` (presentation) on the Settings screen, between Export and Storage. It reuses the `wb-options` and `wb-banner` styles; no new CSS.
+- **Not built:** merging two versions of one note, importing tags, Obsidian canvas files, password-protected or ZIP64 archives, a progress bar for very large ZIPs (the whole archive is held in memory, as for backups).
 
 ## Known limitations
 
 - Not yet exercised: large attachments, large ZIPs, quota inside the Capacitor WebView (spec 12.4).
 - Android back-button handling and system-bar styling are implemented but not yet verified on a device.
 - The Android project is hand-written to the Capacitor 7 template and has not yet been built.
-- Automated tests (Vitest, `npm test`) cover back navigation, the navigation config, the storage layer (against fake-indexeddb), workbooks, backup and restore, durability and the Markdown export. UI components, the router and theme settings are not yet tested. See `PROJECT_STATE.md` for remaining storage limitations.
+- Automated tests (Vitest, `npm test`) cover back navigation, the navigation config, the storage layer (against fake-indexeddb), workbooks, backup and restore, durability, the Markdown export and the Markdown import. UI components, the router and theme settings are not yet tested. See `PROJECT_STATE.md` for remaining storage limitations.
 - Workbook response items use derived ids (`workbook-response:<workbookId>`) rather than UUIDs. General UUID/slug helpers for other item types still do not exist.
 - Workbook tests render to static markup and test pure logic; there are no browser interaction tests (clicking, typing) and no tests against real IndexedDB for responses.

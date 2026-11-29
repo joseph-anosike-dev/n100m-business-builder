@@ -291,6 +291,21 @@ export async function loadSafetyCopy(storage: Pick<StorageAdapter, 'getSetting'>
 }
 
 /**
+ * Save `current` (a workspace the caller has just read) as the safety snapshot, replacing any earlier one. Used
+ * before a restore and before a Markdown import. Rejects with the underlying error if it cannot be saved, so the
+ * caller can stop before changing anything.
+ */
+export async function saveSafetyCopy(
+  storage: Pick<StorageAdapter, 'putSetting'>,
+  current: WorkspaceSnapshot,
+  now: Date = new Date(),
+): Promise<void> {
+  const built = await buildBackup(current, now);
+  const snapshot: StoredSnapshot = { created: now.toISOString(), filename: built.filename, data: built.bytes };
+  await storage.putSetting(SNAPSHOT_SETTING, snapshot);
+}
+
+/**
  * Restore a validated backup into the workspace.
  * 1. Save the current workspace as a safety snapshot. If that fails, nothing is imported.
  * 2. Import additively and atomically (all or nothing; a conflicting name rejects the whole import).
@@ -303,9 +318,7 @@ export async function restoreBackup(
   let current: WorkspaceSnapshot;
   try {
     current = await storage.exportAll();
-    const built = await buildBackup(current, now);
-    const snapshot: StoredSnapshot = { created: now.toISOString(), filename: built.filename, data: built.bytes };
-    await storage.putSetting(SNAPSHOT_SETTING, snapshot);
+    await saveSafetyCopy(storage, current, now);
   } catch (e) {
     throw new BackupError(
       'Your current data could not be saved as a safety copy, so nothing was restored and nothing was changed.',
