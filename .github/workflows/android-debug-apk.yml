@@ -3,7 +3,7 @@ name: Android debug APK
 # Builds a standard DEBUG APK on every push to main and uploads it as a workflow artifact.
 # Signing uses the Android Gradle Plugin's automatically managed debug keystore; no secrets or
 # keystore handling are involved. The runner's debug key is generated per run, so successive CI APKs
-# are not guaranteed to install over each other (uninstall first; see PROJECT_STATE.md, Task 007 Reset).
+# are not guaranteed to install over each other (uninstall first; see my-markdown/dynamic/decision-log.md D-14 and task-history.md, Task 007 Reset).
 # No release signing, no Play Store, no Android Studio.
 on:
   push:

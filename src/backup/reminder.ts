@@ -1,7 +1,7 @@
 // Dashboard backup reminder (Task 011; spec 12.3 item 3).
 //
 // A passive prompt, not a notification: it appears on the Dashboard only when there is something worth
-// protecting and no recent backup. "Recent" is 7 days (a product choice; see PROJECT_STATE open items).
+// protecting and no recent backup. "Recent" is 7 days (a product choice; see my-markdown/dynamic/roadmap.md open decisions).
 
 import type { StorageAdapter } from '../storage/types';
 import { getLastBackup } from './backup';

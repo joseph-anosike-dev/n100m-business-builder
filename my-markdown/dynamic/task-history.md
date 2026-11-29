@@ -1,58 +1,12 @@
-# N100M Business Builder — Project State
+# N100M Business Builder: Task History (archive)
 
-## Current status
-Task 001 (application foundation), Task 001.1 (official brand palette), Task 002 (Capacitor and Android
-build integration), Task 003 (Vitest testing foundation), Task 004 (navigation and storage tests) and
-Task 004.1 (storage integrity and error fixes), Task 005 / 005.1 (workbook engine and data safety),
-Task 006 (Business Self-Assessment workbook), Task 008A (Dashboard Discovery progress), Task 009 (Business Profile screen), Task 010 (backup and restore), Task 011 (durability: backup reminder, storage status, safety-copy restore), Task 012 (Obsidian-compatible Markdown export) and Task 007 (explicit persistent Android debug signing, since reset to standard Gradle debug signing: see "Task 007 Reset") are delivered.
-The developer reports that `npm install`, `npm run typecheck`, `npm test` and `npm run build` succeed (most recently
-for Task 010: 19 test files, 386 tests passed; see "Verification status") and that an earlier debug APK was installed and
-tested on a physical phone with a satisfactory result. Task 011 and Task 012 were run through the real `npm run typecheck`, `npm test` and `npm run build` in the Task 012 session
-(25 test files, 496 tests passed; see "Verification status"). The Task 009, 010, 011 and 012 builds have NOT yet been confirmed in the
-GitHub Actions APK workflow or on a phone.
-The responsive app shell, navigation, design tokens and storage layer exist, the brand palette is applied in
-light and dark themes, and the repository contains a Capacitor 7 Android project and a GitHub Actions workflow that
-builds a debug APK. The Business Self-Assessment workbook, the Dashboard Discovery card, the read-only Business Profile and
-backup and restore and the one-way Markdown export are built. Offers, Leads, Models, Roadmap, My Business and Library are placeholders, and no framework
-content beyond the Self-Assessment exists.
+This file is the **verbatim per-task record** that used to be the middle of `PROJECT_STATE.md`, moved here when the project adopted the ASDOS documentation structure (after Task 014). It is history, not current state: for what is true now read `product-state.md`; for plans read `roadmap.md`; for why things are the way they are read `decision-log.md`.
 
-**Task 014 (stored Business Profile item) is delivered in code and tested in a stand-in runner only; the owner must run the real checks (see "Completed in Task 014").**
-
-**Task 013 (Markdown import, spec 14.4 / J7) is delivered and verified** (commit `6ff5828`). On the owner's machine: `npm run typecheck` clean, `npm test` 30 files and 629 tests passed, `npm run build` succeeded; the owner then reported the phone test of export, import and re-import as good. See "Completed in Task 013".
-
-## Product
-A mobile-first, responsive web application inspired by Alex Hormozi's $100M business frameworks.
-
-## Target platforms
-- Responsive web
-- Android APK using Capacitor 7 (added in Task 002; first CI build still to be confirmed)
-- Desktop and laptop browsers
-
-## Current specification
-Master Product Specification v0.3.1.
-
-## Key decisions
-- Beginners and existing business owners are supported.
-- Local-first; no mandatory registration.
-- AI is optional.
-- IndexedDB initially, behind a storage abstraction.
-- Obsidian-compatible Markdown import/export.
-- English language.
-- NGN default currency, configurable.
-- One business workspace per installation for v1.
-- ZIP-based import/export on Android.
-- Stack: React 19, TypeScript (strict), Vite 7, plain CSS tokens, in-repo hash router. Runtime
-  dependencies are `react` and `react-dom` only. Rationale in `docs/ARCHITECTURE.md`.
-- Colour: the eight official brand values (offwhite, offwhite-2, black, black-soft, red, red-hover, gold,
-  gold-text) are the only colours in the app. Declared once in `src/styles/tokens.css`; components use
-  semantic `--color-*` tokens only. Mapping table in `docs/ARCHITECTURE.md`.
-- Mobile bottom bar: Dashboard, Offers, Leads, Models. Discovery is reached from the Dashboard card.
-- Android: Capacitor 7 (`@capacitor/core`, `@capacitor/android`, `@capacitor/app`, `@capacitor/cli`), app id
-  `com.n100m.businessbuilder` (a placeholder choice; changing it later means a new app identity on devices).
-  Debug APK only, signed with the Android Gradle Plugin's standard automatically managed debug keystore (Task 007 Reset; no custom keystore, no repository secrets); no release signing. Web assets come from `dist/` (`webDir`).
-- Spec item D14 (mobile access to Roadmap, My Business, Library, Settings) is still open. Interim
-  choice: a "More" button in the top app bar opens a sheet. Switching to a fifth "More" tab is a
-  one-line change in `src/app/navigation.ts`.
+Notes for readers:
+- Section order is as it was (Task 013 and 014 appear before Task 007, which was written last).
+- Paths in this file were written before the move. `docs/ARCHITECTURE.md` is now `my-markdown/static/architecture.md`, `docs/product/master-specification.md` is `my-markdown/static/master-specification.md`, `PROJECT_STATE.md` is split between `product-state.md`, `roadmap.md`, `decision-log.md` and this file, and `DEVELOPER_GUIDE.md` is `my-markdown/static/developer-guide.md`.
+- Entries describe what each session claimed and ran at the time. Where this file and the code disagree, the code wins.
+- Append new entries only when a milestone's detail is worth keeping; routine milestones belong in `product-state.md` in one or two lines.
 
 ## Completed in Task 001
 - Vite + React + TypeScript project (`package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`).
@@ -461,58 +415,3 @@ Outstanding verification for Task 003:
 - The sheet-closing behaviour of Android back is still verified by hand only (see above).
 - The GitHub Actions run with the Task 003 "Unit tests" step was to be confirmed; the Task 004 tests run in the
   same step with no workflow change.
-
-## Known issues and gaps
-- Routes are flat today, so "up one level" has no effect yet; it applies once module sub-screens exist. The
-  rule itself is unit tested; the "up one level" case has only been exercised through those tests.
-- The Android project was hand-written, not generated. Versions and file contents were written from knowledge
-  of the Capacitor 7 template and may need small corrections on the first real build.
-- No Gradle wrapper is committed (its binary jar could not be produced). Local builds need Gradle 8.11.1 or
-  `gradle wrapper --gradle-version 8.11.1` run once in `android/`.
-- The system-bar icon style names (DARK = light icons) follow Capacitor's convention but are unverified on a
-  device. Check icon legibility in both themes.
-- `SystemBars` `insetsHandling: 'css'` and the `--safe-area-inset-*` variables are unverified on a device or
-  on older WebViews.
-- App id `com.n100m.businessbuilder` and the placeholder icon are provisional.
-- Tests exist for back navigation, the navigation config and paths, and the IndexedDB storage layer (see Task
-  003 and 004). Not covered: React components and screens, `routes.tsx`, the router (`router.tsx`), theme
-  settings (`src/settings/`), the DOM-dependent parts of `androidBack.ts`, and `src/domain/`
-  (types only). Storage is tested against fake-indexeddb, not a real browser or the Android WebView.
-- Navigation tests cover the configuration only. Spec 5.3's statement that Discovery is "reached from the
-  Dashboard card" is not in the configuration, so the tests check Discovery's absence from the bar and More
-  menu; they do not check that the Dashboard card links to it (it does: `DiscoveryCard.tsx` links to
-  `/discovery`).
-- Storage limitations that remain (Task 004.1 did not change them):
-  - Validation only checks structure and non-empty string ids. It does not check `slug`, `type`, `status`, dates
-    or field shapes. In particular an item with no `slug` is accepted and is not covered by the unique-slug
-    check (IndexedDB does not index a record that lacks the key; confirmed with a one-off test). Whether the
-    adapter or a layer above should reject such items is an open decision, and it matters for `importAll`
-    because imports will carry data from outside the app.
-  - Atomicity and error behaviour are verified against fake-indexeddb only, not a real browser or the Android
-    WebView. The behaviour relied on (explicit `abort()`, `tx.error` set on `abort`) is standard IndexedDB.
-  - A `StorageError`'s `cause` is the raw IndexedDB error. Its message can be more detailed than ours, so
-    callers should not show or log `cause` to users without thought.
-  - Error messages are English only and plain text.
-  - An aborted or failed database open is not retried automatically beyond the next call opening it again.
-- Dashboard "Recommended next" and "Continue where you left off" are still static placeholders. The Discovery card is live (Task 008A) and "Review Business Profile" opens the read-only Business Profile (Task 009). There is no stored `business-profile` item, no Discovery result screen and no recommended path yet.
-- Currency setting is not built (Settings has theme only).
-- D14 still needs a product decision.
-- The `theme-color` meta tags still follow the operating system's light/dark setting in a browser. On Android the
-  system bar icon style now follows the in-app theme (Task 002), pending device confirmation.
-- Visual colour review was done in a desktop browser only; check the palette on a real Android device.
-
-## Outstanding product items (from spec section 22)
-Source materials; bundling permission; D14; roadmap structure (one item with stages and tasks as
-fields); backup reminder wording.
-
-## Next task
-**Owner:** run `npm run typecheck`, `npm test` and `npm run build` for Task 014 (not run by the session), commit, and confirm the "Android debug APK" workflow is green. Open product decisions: D14; the 7-day reminder threshold and wording (spec 22 item 6); orphaned demo response clean-up; whether restore should offer skip / overwrite / keep both; the Task 012 spec gaps and the Task 013 decisions listed above (a spec bump to 1.2 is the owner's call).
-
-**Task 015 (recommended): S10 start choice ("starting from zero" / "existing business") stored on the profile item.** J1 and J2 start with that choice; Task 014 gives it a place to live (a field on the `business-profile` item that the sync preserves). Then S12 (result and recommended path) and "Recommended next" need the path definition and result rules from the source materials (spec 1.3); ask the owner for them before building S12. Editing the profile (S13 "editable") is a separate small task now that the stored item exists. Offers, Leads, Models, Roadmap and Library remain blocked on the source materials.
-
-Still open from earlier: stricter storage input rules (missing slug, unknown type or status); the Markdown import validates items itself, but `importAll` still accepts anything.
-
-## Handover instructions
-The next developer must read `DEVELOPER_GUIDE.md`, this file and `docs/ARCHITECTURE.md` before making
-changes. (The previous version of this file referred to CLAUDE.md, which does not exist in the
-supplied materials.)

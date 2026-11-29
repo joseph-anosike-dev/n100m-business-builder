@@ -1,0 +1,40 @@
+# N100M Business Builder: Decision Log
+
+Significant product, architectural and technical decisions with reasons and consequences. Trivial choices are not recorded. Entries before the ASDOS migration were reconstructed from the old `PROJECT_STATE.md`; the task that made each decision is named instead of a date. Newest entries last. Status: **Decided**, **Provisional** (works, owner has not confirmed) or **Open**.
+
+## Product and data
+**D-01 Local-first, one workspace, no accounts.** Decided (spec). All data stays on the device; no mandatory registration; AI is optional. Consequence: backup and export are the user's only protection against device loss, which drives Tasks 010 to 013.
+
+**D-02 IndexedDB behind a storage interface.** Decided (spec 12.1, Task 001). The UI only talks to `StorageAdapter`, so a native store can replace IndexedDB later. Consequence: tests run against fake-indexeddb; real-browser behaviour is a known unverified area.
+
+**D-03 Workbook answers are one item per workbook with a derived id.** Decided (Task 005). `workbook-response:<workbookId>` means concurrent saves replace one record. Answers a changed definition no longer understands are kept under `fields.preserved`, never destroyed (Task 005.1). Consequence: the retired demo workbook's record is orphaned but harmless.
+
+**D-04 Business Profile is derived for display and also stored.** Decided (Tasks 009, 014). The screen derives from answers on every read so it cannot disagree with the workbook and shows unsaved in-memory answers. A stored `business-profile` item is synced from the SAVED answers for My Business, search and export. On sync only derived parts are rewritten; the user's body, other fields, extra links, `ai_assisted`, slug and creation date are kept. Consequence: profile editing needs its own rule for edits versus answers (open, see roadmap); the item owns the slug `business-profile`.
+
+**D-05 Backup and Markdown export are separate formats.** Decided (Tasks 010, 012). Spec 14.5 describes one ZIP; the backup is a faithful workspace dump with a manifest, the export is human-readable Obsidian Markdown. Consequence: the Backup and Export cards say plainly which is which; a spec update is the owner's call.
+
+**D-06 Restore is additive and always saves a safety copy first.** Decided (Tasks 010, 011). One latest safety copy, kept in settings. Consequence: restoring never deletes items created since; restoring the safety copy itself saves a new one first.
+
+**D-07 Markdown export keeps everything in frontmatter and derives the body.** Decided (Task 012). Frontmatter holds every item field losslessly; the app's generated block (summaries, wikilinks, attachment embeds) sits between marker comments and is rebuilt each export. Attachments are named in order of file name, size, owner, then id, and listed in name order (Task 013 change) so a re-export does not depend on ids.
+
+**D-08 Markdown import merges by id, never deletes, never conflicts on identical content.** Decided (Task 013). Files with an `id` and known `type` become that item; all other notes become plain notes with ids derived from their path; attachment ids derive from owner, name and bytes. Conflicts offer skip (default), overwrite, keep both; a same-id item of a different type is always kept as a separate copy. The generated block is dropped on import, which makes export, import, export byte-identical. Consequence: repeated imports are safe.
+
+**D-09 Plain imported notes are status `complete`, folders are flattened.** Provisional (Task 013). Original path kept in `fields.source_path`. Revisit when My Business views exist.
+
+**D-10 Backup reminder after 7 days.** Provisional (Task 011). A passive card, not a notification; wording awaiting the owner's confirmation (spec 22 item 6).
+
+## Architecture and tooling
+**D-11 Stack.** Decided (Task 001). React 19, strict TypeScript, Vite 7, plain CSS tokens, an in-repo hash router; runtime dependencies are `react` and `react-dom` plus Capacitor. Reason: smallest thing that works offline in a WebView; fewer moving parts to maintain.
+
+**D-12 Brand palette only.** Decided (Task 001.1). Eight official values, declared once in `src/styles/tokens.css`; components use semantic tokens. No `color-mix()` (older Android WebViews).
+
+**D-13 Mobile navigation.** Bottom bar of Dashboard, Offers, Leads, Models; Discovery from the Dashboard card; interim "More" button in the top bar for the rest. Provisional (D14 open, Task 001). Switching to a fifth tab is a one-line change.
+
+**D-14 Capacitor 7, debug APK only, standard debug keystore.** Decided (Tasks 002, 007 reset). App id `com.n100m.businessbuilder` is a placeholder; changing it later means a new app identity on devices. A custom persistent debug-signing system (Tasks 004.2 and 007) was built and then removed because it needed repository secrets and was brittle. Consequence: successive CI APKs may not install over each other.
+
+**D-15 Vitest 4, not 5.** Decided (Task 003). Vitest 5 needs Node 22.12+; `package.json` allows Node >=20.19. Revisit when the minimum Node version is raised.
+
+**D-16 No dependency for ZIP, YAML, hashing or inflate.** Decided (Tasks 010 to 013). A small ZIP writer and reader, a YAML writer and reader, a pure-JS SHA-256 (no `crypto.subtle`, which needs a secure context) and the platform `DecompressionStream` for deflate keep the dependency list short. Consequence: these are in-repo code that must be tested against external references (done in tests; reader cross-checked against PyYAML).
+
+## Process
+**D-17 ASDOS documentation structure adopted (after Task 014).** Decided by the owner. All authoritative docs live in `my-markdown/` (`static/` and `dynamic/`); the owner's private `my-markdown/.master-prompt.md` is git-ignored, supplied separately each session, and never created, edited, deleted or zipped by agents. Deviation from the standard layout, by agent judgement: the old per-task history is kept verbatim in `dynamic/task-history.md` instead of being condensed away, so no recorded detail is lost while `product-state.md` stays short. Old paths (`docs/`, `PROJECT_STATE.md`, `DEVELOPER_GUIDE.md`) were removed.

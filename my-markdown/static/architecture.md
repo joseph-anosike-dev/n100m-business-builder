@@ -11,7 +11,7 @@ Status: foundation (Task 001). Specification baseline: Master Product Specificat
 | Routing | Small in-repo hash router (`src/app/router.tsx`) | Hash URLs need no server rewrites and behave in a Capacitor WebView. Avoids a dependency for nine flat routes. |
 | Styling | Plain CSS with design tokens (`src/styles/`) | No runtime cost, no build plugin, easy light/dark theming. Revisit only if it becomes painful. |
 | Persistence | IndexedDB behind `StorageAdapter` (`src/storage/`) | Spec D6. Raw IndexedDB, no wrapper library. |
-| Android | Capacitor 7 wrapping `dist/` (`android/`, `capacitor.config.ts`) | Spec D1. Debug APK built by `.github/workflows/android-debug-apk.yml`, signed with the Android Gradle Plugin's standard automatically managed debug keystore (no custom keystore or secrets; release signing is separate and not configured; see `PROJECT_STATE.md`, Task 007 Reset). Native-only code is isolated in `src/native/` and is a no-op in a browser. |
+| Android | Capacitor 7 wrapping `dist/` (`android/`, `capacitor.config.ts`) | Spec D1. Debug APK built by `.github/workflows/android-debug-apk.yml`, signed with the Android Gradle Plugin's standard automatically managed debug keystore (no custom keystore or secrets; release signing is separate and not configured; see decision D-14 in `my-markdown/dynamic/decision-log.md`). Native-only code is isolated in `src/native/` and is a no-op in a browser. |
 
 Runtime dependencies: `react`, `react-dom`, and the Capacitor packages `@capacitor/core`, `@capacitor/app`, `@capacitor/android`, `@capacitor/filesystem`, `@capacitor/share` (`@capacitor/cli` is a dev dependency).
 
@@ -177,6 +177,6 @@ Code lives in `src/workbooks/`. A workbook is plain data; the engine renders, va
 - Not yet exercised: large attachments, large ZIPs, quota inside the Capacitor WebView (spec 12.4).
 - Android back-button handling and system-bar styling are implemented but not yet verified on a device.
 - The Android project is hand-written to the Capacitor 7 template and has not yet been built.
-- Automated tests (Vitest, `npm test`) cover back navigation, the navigation config, the storage layer (against fake-indexeddb), workbooks, backup and restore, durability, the Markdown export and the Markdown import. UI components, the router and theme settings are not yet tested. See `PROJECT_STATE.md` for remaining storage limitations.
+- Automated tests (Vitest, `npm test`) cover back navigation, the navigation config, the storage layer (against fake-indexeddb), workbooks, backup and restore, durability, the Markdown export and the Markdown import. UI components, the router and theme settings are not yet tested. See `my-markdown/dynamic/product-state.md` for remaining storage limitations.
 - Workbook response items use derived ids (`workbook-response:<workbookId>`) rather than UUIDs. General UUID/slug helpers for other item types still do not exist.
 - Workbook tests render to static markup and test pure logic; there are no browser interaction tests (clicking, typing) and no tests against real IndexedDB for responses.
