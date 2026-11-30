@@ -446,3 +446,10 @@ Selected from `roadmap.md` NEXT ACTION items 1 and 2, which the roadmap says to 
 - Tests added: `src/pages/journey.test.ts` (new, 9 tests) and changes to `src/app/navigation.test.ts` (the bar test now expects the More entry; new `isInMoreMenu` test). Mutation checks: deleting the More entry fails the navigation test; changing the in-progress step value fails the journey test; both reverted.
 - Verification (sandbox, Node 22, a fresh `npm ci`): `npm run typecheck` clean; `npm test` 37 files and 741 tests passed (10 more than 731); `npm run build` succeeded. Not verified: how any screen looks. No browser was available, so nothing was rendered, no contrast ratio was measured for the new surfaces and no phone was used.
 - Not done: other screens were not redesigned; no imagery beyond the SVG strip; the specification still says D14 is Open (needs the owner's approval to update).
+
+### Task 018 follow-up: owner review and handover, 2026-11-30
+
+- Owner ran typecheck (clean), tests (37 files, 741 passed) and build (121 modules) on `026e062` and pushed. The stray file `jkcskb` (a saved `git log` listing, not from the task) went in with it; removal is `git rm jkcskb`.
+- Owner review: the fifth More button works. The restyle was rejected as still generic and unlike TradingView; restyling is deferred until after Offers, Leads and Models, and nothing is to be restyled meanwhile (D-24).
+- Documentation corrected: verification lines, the roadmap's status of items 1 and 2, and D-24. No code changed in this follow-up.
+- Roadmap note: Offers, Leads and Models are blocked on the owner's framework content, so the owner's chosen order needs that content first.
