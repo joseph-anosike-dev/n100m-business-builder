@@ -101,6 +101,7 @@
   --text-3xl: 2.25rem;
   --leading-tight: 1.2;
   --leading-body: 1.5;
+  --tracking-label: 0.09em;
 
   /* Spacing (4px base) */
   --space-1: 0.25rem;
@@ -112,8 +113,13 @@
   --space-7: 3rem;
 
   /* Shape */
-  --radius-control: 10px;
-  --radius-surface: 16px;
+  --radius-control: 8px;
+  --radius-surface: 10px;
+
+  /* Motion. Short and calm; base.css switches it off for reduced-motion. */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 220ms;
+  --dur-quick: 140ms;
 
   /* Sizing */
   --tap: 44px;

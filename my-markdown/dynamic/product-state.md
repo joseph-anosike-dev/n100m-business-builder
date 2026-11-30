@@ -2,7 +2,7 @@
 
 The actual current condition of the project. Planned work is in `roadmap.md`, reasons for decisions in `decision-log.md`, per-task detail in `task-history.md` (archive). Where this file and the code disagree, the code wins; fix this file.
 
-**Position:** after Task 017 (currency setting), on top of Task 016 (storage input rules), Task 015 (S10 start choice), Task 014 (stored Business Profile item) and the ASDOS documentation migration. Master Product Specification v0.3.1 (`../static/master-specification.md`).
+**Position:** after Task 018 (fifth More item and first restyle), on top of Task 017 (currency setting), Task 016 (storage input rules), Task 015 (S10 start choice), Task 014 (stored Business Profile item) and the ASDOS documentation migration. Master Product Specification v0.3.1 (`../static/master-specification.md`).
 
 ## Evidence levels used below
 - **Implemented:** the code exists.
@@ -21,6 +21,9 @@ The actual current condition of the project. Planned work is in `roadmap.md`, re
 ## Task 017 verification (currency setting)
 - **Owner machine, 2026-11-29:** `npm run typecheck` clean, `npm test` 36 files and 731 tests passed (Vitest 4.1.12; 22 more than the 709 before), `npm run build` succeeded (Vite 7.3.8, 119 modules). Not yet confirmed: Settings > Currency on a phone (choose a currency, close and reopen the app, check it is kept) and the GitHub Actions debug APK for this commit.
 
+## Task 018 verification (More item and restyle)
+- **Sandbox only, Node 22, fresh `npm ci`, 2026-11-30:** `npm run typecheck` clean, `npm test` 37 files and 741 tests passed (10 more than 731), `npm run build` succeeded. **Owner has not run them yet.** No browser was available: the new look has not been rendered, contrast of the new surfaces is unmeasured, and nothing was tried on a phone. Please check the Dashboard at phone width (five tabs, journey strip, More tab) and at desktop width, in light and dark.
+
 ## What exists
 | Area | State | Evidence |
 |---|---|---|
@@ -38,6 +41,8 @@ The actual current condition of the project. Planned work is in `roadmap.md`, re
 | Markdown export (Obsidian-compatible ZIP, `Business-Profile/`, `Workbooks/`, `Notes/`, `_attachments/`, generated summaries) | Implemented | Tested; owner phone test good |
 | Markdown import (ZIP of notes or an export; skip / overwrite / keep both; safety copy; deflate ZIPs; stable ids; report) | Implemented | Tested; owner phone test good |
 | Android: Capacitor 7 project, GitHub Actions debug APK, back-button handling | Implemented | APK from early tasks tried on a phone; later builds not confirmed |
+| Mobile bottom bar: Dashboard, Offers, Leads, Models and a fifth More tab that opens the sheet (Task 018, D-21); the top-bar More button is gone | Implemented | Config and `isInMoreMenu` tested; the tab component and sheet wiring untested (no DOM tests); not seen on a phone |
+| Restyle (Task 018, D-24): Dashboard of panels with a twelve-stage journey strip (stage 1 tracked from the assessment, D-25), hairline surfaces, smaller radii, serif titles with uppercase labels, short motion; other screens inherit tokens only | Implemented | Strip logic and markup tested; look not seen in any browser or on a phone |
 | Offers, Leads, Models, Roadmap, My Business, Library | Placeholder screens only | n/a |
 | Dashboard "Recommended next" and "Continue where you left off" | Static placeholders | n/a |
 | Currency setting (Task 017): `currency` setting (code, default NGN) chosen in Settings > General; `CurrencyProvider` / `useCurrency`; `formatAmount` display helper; 8 codes (NGN, USD, GBP, EUR, GHS, KES, ZAR, CAD) (`src/domain/currency.ts`, `src/settings/`) | Implemented | Tested (owner-run suite passed); provider and Settings wiring untested (no DOM tests); not seen on a phone |
@@ -48,7 +53,7 @@ The actual current condition of the project. Planned work is in `roadmap.md`, re
 Vitest, `src/**/*.test.ts`, node environment (no DOM; views are rendered to static markup). Last owner-run total: 36 files, 731 tests. Not covered: React hooks and routed screens, the router, theme settings, DOM parts of `androidBack.ts`, real IndexedDB, any Android device behaviour.
 
 ## Known defects and limitations
-- **The look is felt to be generic (owner, 2026-11-30).** Palette changes alone are not wanted. Direction to be discussed before any restyle (D-24).
+- **The restyle is a first pass, unseen.** D-24 is agreed in principle; only the shell and Dashboard were restyled, and workbook, profile and Settings screens only pick up the new tokens. Expect rough edges, and check contrast of the muted label text and the gold strip on both themes. The journey strip tracks only stage 1 (D-25); the 12 stage names are not in the specification. The More tab is untested beyond configuration.
 - **Currency setting (Task 017) has no consumer yet.** Nothing stores or shows an amount, so the setting only changes the example line in Settings. The Business Self-Assessment's start-up capital ranges are fixed naira labels (they are range buckets, not amounts, and re-labelling them in another currency would change their meaning); the Settings help text says so. Settings are not in backup or export (by design, architecture Storage), so the currency choice is not carried by a restore or an import. The list of 8 currencies is the implementer's choice, not from the specification. `formatAmount` uses the platform `Intl`; symbols (for example `GH₵`, `KES 2,500`, `R 2,500`) vary by WebView and were checked only in Node 22.
 - **Storage input is validated only for the envelope (Task 016).** The adapter now rejects a missing or empty slug, an unknown type or status and a missing id. It does not check `title`, `created`, `updated`, `fields`, `body`, `links` or `ai_assisted`; backup (`validItem`) and Markdown import still do their own fuller checks. The type and status lists exist in three places (`domain/itemValidation.ts`, `backup/backup.ts`, `import/markdownImport.ts`), each exhaustive, so a new type fails the type check in all three. Items already stored before Task 016 are not scanned or repaired; an old item with a bad slug stays readable and exportable but cannot be saved again.
 - **Device behaviour is unconfirmed** for: system-bar icon styles, safe-area handling on old WebViews, Android back from the profile, the file picker and share sheet in the WebView, compressed-ZIP unpacking (`DecompressionStream`, needs Chrome/WebView 80+).
@@ -64,6 +69,6 @@ Vitest, `src/**/*.test.ts`, node environment (no DOM; views are rendered to stat
 - Visual colour review was done in a desktop browser only.
 
 ## Immediate next steps
-**Owner decisions of 2026-11-30 come first. Read "NEXT ACTION" in `roadmap.md` and D-21 to D-24 in `decision-log.md` before doing anything else.** In short: (1) discuss styling with the owner, no redesign yet; (2) build the fifth bottom-bar More item and remove the top-bar button; (3) build profile editing split by kind of field; (4) S12 stays on hold until the file-upload discussion.
+**Read "NEXT ACTION" in `roadmap.md` and D-21 to D-25 in `decision-log.md` first.** Items 1 and 2 (styling direction, fifth More item) were built in Task 018. Next: get the owner's review of the new look and apply the changes asked for; then (3) profile editing split by kind of field (D-22); (4) S12 stays on hold until the file-upload discussion.
 
 Still owed by the owner from Task 017: try Settings > Currency on a phone (choose a currency, close and reopen the app, check it is kept) and confirm the CI APK is green.

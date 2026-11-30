@@ -1,5 +1,5 @@
 /* App shell.
-   Below 768px : top bar + content + bottom bar (4 items) + More sheet.
+   Below 768px : top bar + content + bottom bar (4 modules plus More) + More sheet.
    768 to 1023 : collapsible rail with every module.
    1024 and up : permanent sidebar with every module. */
 
@@ -54,7 +54,7 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 9px;
+  border-radius: 6px;
   background: var(--color-mark-bg);
   color: var(--color-mark-ink);
   font-family: var(--font-display);
@@ -113,19 +113,8 @@
   border-radius: var(--radius-control);
 }
 
-.icon-btn:hover,
-.more-btn:hover {
+.icon-btn:hover {
   background: var(--color-hover);
-}
-
-.more-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-height: var(--tap);
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-control);
-  font-weight: 600;
 }
 
 /* ---- Main -------------------------------------------------------------- */
@@ -170,6 +159,7 @@
 }
 
 .tab {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -179,14 +169,30 @@
   min-height: 60px;
   padding: var(--space-2) 2px;
   color: var(--color-muted);
+  transition: color var(--dur-quick) var(--ease);
+}
+
+/* The current tab is marked by a short rule on the bar's top edge. */
+.tab::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 28%;
+  right: 28%;
+  height: 2px;
+  background: var(--color-active);
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
 }
 
 .tab__icon {
   display: grid;
   place-items: center;
-  width: 56px;
+  width: 40px;
   height: 30px;
-  border-radius: 15px;
 }
 
 .tab__label {
@@ -198,15 +204,19 @@
   font-weight: 500;
 }
 
-.tab[aria-current='page'] {
+.tab[aria-current='page'],
+.tab[data-active='true'] {
   color: var(--color-active);
 }
 
-.tab[aria-current='page'] .tab__icon {
-  background: var(--color-active-soft);
+.tab[aria-current='page']::before,
+.tab[data-active='true']::before {
+  opacity: 1;
+  transform: none;
 }
 
-.tab[aria-current='page'] .tab__label {
+.tab[aria-current='page'] .tab__label,
+.tab[data-active='true'] .tab__label {
   font-weight: 700;
 }
 
@@ -220,7 +230,7 @@
   margin: auto 0 0;
   padding: 0;
   border: 0;
-  border-radius: 20px 20px 0 0;
+  border-radius: 14px 14px 0 0;
   background: var(--color-surface);
   color: var(--color-ink);
   overflow-y: auto;
@@ -358,6 +368,9 @@
     border-radius: var(--radius-control);
     color: var(--color-muted);
     font-weight: 500;
+    transition:
+      background-color var(--dur-quick) var(--ease),
+      color var(--dur-quick) var(--ease);
   }
 
   .nav-item:hover {
@@ -369,6 +382,7 @@
     background: var(--color-active-soft);
     color: var(--color-active);
     font-weight: 700;
+    box-shadow: inset 2px 0 0 var(--color-active);
   }
 
   .nav-item__label {

@@ -41,7 +41,7 @@ export function AppShell() {
       >
         Skip to content
       </button>
-      <TopBar showBack={isOffBar(mod?.id)} onOpenMore={() => setMoreOpen(true)} />
+      <TopBar showBack={isOffBar(mod?.id)} />
       <Sidebar expanded={railExpanded} onToggle={() => setRailExpanded((v) => !v)} />
       <main id="main-content" ref={mainRef} tabIndex={-1} className="main">
         <UnsavedBanner />

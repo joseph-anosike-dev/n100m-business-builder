@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   MODULES,
   MOBILE_BAR,
-  MORE_IN_BAR,
+  isInMoreMenu,
   MORE_MENU,
   getModule,
   isOffBar,
@@ -84,15 +84,14 @@ describe('Dashboard', () => {
 });
 
 describe('MOBILE_BAR', () => {
-  it('is exactly Dashboard, Offers, Leads, Models, in that order', () => {
+  it('has Dashboard, Offers, Leads, Models as its module tabs, in that order', () => {
     expect(barIds).toEqual(['dashboard', 'offers', 'leads', 'models']);
   });
 
-  it('has only module entries today (D14 option 2: More lives in the top bar)', () => {
-    // If D14 switches to a fifth "More" tab, this test and the one above are
-    // the ones expected to change.
-    expect(MOBILE_BAR.every((e) => e.kind === 'module')).toBe(true);
-    expect(MORE_IN_BAR).toBe(false);
+  it('ends with a single More entry, the fifth item (D14 option 1, D-21)', () => {
+    expect(MOBILE_BAR).toHaveLength(5);
+    expect(MOBILE_BAR[MOBILE_BAR.length - 1]).toEqual({ kind: 'more' });
+    expect(MOBILE_BAR.filter((e) => e.kind === 'more')).toHaveLength(1);
   });
 
   it('only refers to modules that exist', () => {
@@ -116,6 +115,15 @@ describe('MORE_MENU', () => {
 
   it('does not repeat anything already in the bottom bar', () => {
     for (const id of MORE_MENU) expect(barIds).not.toContain(id);
+  });
+});
+
+describe('isInMoreMenu', () => {
+  it('is true for every More menu module and false for bar modules, Discovery and undefined', () => {
+    for (const id of MORE_MENU) expect(isInMoreMenu(id)).toBe(true);
+    for (const id of barIds) expect(isInMoreMenu(id)).toBe(false);
+    expect(isInMoreMenu('discovery')).toBe(false);
+    expect(isInMoreMenu(undefined)).toBe(false);
   });
 });
 

@@ -134,12 +134,8 @@ export function moduleForPath(path: string): ModuleDef | undefined {
 // Mobile layout (below 768px).
 //
 // Spec D2: the bar is Dashboard, Offers, Leads, Models.
-// Spec D14 (open): how the other modules are reached on mobile.
-//
-// Current choice: bar stays at four items and a "More" button in the top app
-// bar opens a sheet with MORE_MENU. To switch to a fifth "More" tab instead,
-// append `{ kind: 'more' }` to MOBILE_BAR: the top-bar button hides itself
-// and the tab opens the same sheet. Nothing else needs to change.
+// Spec D14 / D-21 (decided 2026-11-30, option 1): a fifth "More" item ends the
+// bar and opens a sheet with MORE_MENU. There is no More button in the top bar.
 // ---------------------------------------------------------------------------
 
 export type BarEntry = { kind: 'module'; id: ModuleId } | { kind: 'more' };
@@ -149,12 +145,16 @@ export const MOBILE_BAR: BarEntry[] = [
   { kind: 'module', id: 'offers' },
   { kind: 'module', id: 'leads' },
   { kind: 'module', id: 'models' },
+  { kind: 'more' },
 ];
 
 /** Reachable from the More sheet on mobile. Discovery is reached from the Dashboard. */
 export const MORE_MENU: ModuleId[] = ['roadmap', 'business', 'library', 'settings'];
 
-export const MORE_IN_BAR = MOBILE_BAR.some((e) => e.kind === 'more');
+/** True when the current module is reached through the More sheet (so the More item shows as active). */
+export function isInMoreMenu(id: ModuleId | undefined): boolean {
+  return id !== undefined && MORE_MENU.includes(id);
+}
 
 const BAR_MODULE_IDS = new Set(
   MOBILE_BAR.flatMap((e) => (e.kind === 'module' ? [e.id] : [])),

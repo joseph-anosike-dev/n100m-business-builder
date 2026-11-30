@@ -435,3 +435,14 @@ Selected because it was the only unblocked item in `roadmap.md` (profile editing
 - Tests added (owner-run, passing): `src/domain/currency.test.ts`, `src/settings/currencySetting.test.ts` (including a round trip through `IndexedDbStorage` on fake-indexeddb, and a check that saving a currency changes neither the workspace export nor a stored amount), `src/settings/currencyField.test.ts`.
 - Not done: no screen stores or shows an amount yet, so there is no consumer; workbook naira labels unchanged (D-20); currency not in backup or export; no DOM test of the provider.
 - Verification: sandbox only, no `node_modules`, no network. Pure modules type-checked with `tsc --strict` and the formatter run in Node 22. The owner then ran the real checks: typecheck clean, 36 files and 731 tests passed, build succeeded (119 modules).
+
+## Task 018: Fifth More item and the first restyle (D-21, D-24)
+
+Selected from `roadmap.md` NEXT ACTION items 1 and 2, which the roadmap says to do together. The styling discussion took place first (owner answers recorded in D-24); item 3 (profile editing) and item 4 (S12, on hold) were left alone.
+
+- More: `MOBILE_BAR` now ends with `{ kind: 'more' }`; `TopBar` lost its More button and its `onOpenMore` prop; `MORE_IN_BAR` was removed; new `isInMoreMenu` makes the More tab show as active on Roadmap, My Business, Library and Settings. `BottomNav` gives the tab `aria-haspopup="dialog"`.
+- Restyle: tokens (radii 8px and 10px, motion tokens, label tracking), `base.css` (tabular figures, heading tracking), `components.css` (`.eyebrow`, `.panel`, Dashboard grid, journey strip, hairline Jump list, button press state, quieter hero with a gold hairline), `shell.css` (top-edge rule on the current tab, left rule on the current sidebar item, smaller mark and sheet radii). `PageHeader` takes an optional `eyebrow`.
+- Dashboard: new `JourneyStrip` and `src/pages/journey.ts` (D-25); the two placeholder cards are now panels in a side column next to the Discovery card; the backup reminder and Jump list follow.
+- Tests added: `src/pages/journey.test.ts` (new, 9 tests) and changes to `src/app/navigation.test.ts` (the bar test now expects the More entry; new `isInMoreMenu` test). Mutation checks: deleting the More entry fails the navigation test; changing the in-progress step value fails the journey test; both reverted.
+- Verification (sandbox, Node 22, a fresh `npm ci`): `npm run typecheck` clean; `npm test` 37 files and 741 tests passed (10 more than 731); `npm run build` succeeded. Not verified: how any screen looks. No browser was available, so nothing was rendered, no contrast ratio was measured for the new surfaces and no phone was used.
+- Not done: other screens were not redesigned; no imagery beyond the SVG strip; the specification still says D14 is Open (needs the owner's approval to update).

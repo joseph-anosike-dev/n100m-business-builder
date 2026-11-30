@@ -1,0 +1,35 @@
+[33mdec91a6[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Docs: record owner decisions of 2026-11-30 as next action (D-21 to D-24)
+[33m583d1fe[m Task 017: currency setting
+[33m69b5a89[m Docs: record final Task 016 verification and CI results
+[33m0989016[m Docs: save README.md as UTF-8
+[33m2a65e69[m Docs: trivial README touch to re-trigger CI
+[33m82650d4[m task 0216: record verification resuts
+[33m8251a9b[m Task 016: storage item envelope rules
+[33m1b72567[m Docs: record Task 015 phone and CI verification
+[33mc7cd2fa[m Task 015: S10 start choice
+[33m3ed6029[m finished the name change for the master prompt in gitignore
+[33mf34eace[m docs: adopt ASDOS structure
+[33m9ffe8de[m task 014: stored business profile item
+[33m6ff5828[m task 013: obsidian-compatible markdown import
+[33mc86a52b[m Add Obsidian-compatible Markdown export (Task 012)
+[33m96307b3[m Task 011: backup reminder, storage status, safety-copy restore
+[33md11d06c[m project state edit
+[33m61b234b[m task 10: back up and restore
+[33mf24ac73[m 009
+[33mc9e70a1[m new master PRODUCT_VISION.md
+[33m323f121[m feat(discovery): show assessment progress on dashboard
+[33m3de2865[m chore(android): simplify debug APK signing workflow
+[33m78082fd[m Fix Android debug signing workflow
+[33m89d42b5[m 007 faulty
+[33m2688e5e[m Build Business Self-Assessment workbook
+[33mff85d06[m Build workbook engine and improve response data safety
+[33m1ce41ed[m Configure persistent Android debug signing
+[33m183d823[m Add navigation and storage tests; make storage batches atomic and errors consistent
+[33mfc4a0be[m Add Vitest and unit tests for resolveBack and Android back wiring
+[33m30cc97e[m Task 002: add Capacitor Android wrapper and debug APK workflow
+[33mb89e635[m new palette
+[33m12c01c3[m Build initial responsive application shell
+[33m1783137[m Define ZIP-based code delivery workflow
+[33m249bf81[m Add approved master product specification
+[33m8a72159[m Add developer instructions and project handover system
+[33m1c396eb[m Initial project setup
