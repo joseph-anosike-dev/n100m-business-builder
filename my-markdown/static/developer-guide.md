@@ -7,6 +7,7 @@ How to understand, set up, run, test, troubleshoot and develop the project, and 
 my-markdown/
   .master-prompt.md        private, git-ignored, supplied by the owner each session (agents never touch it)
   static/                  product-vision, master-specification, architecture, developer-guide
+  static/source-notes/     working summaries of the three source books (offers, money models, leads) and a README; development use only, not app content
   dynamic/                 product-state, roadmap, decision-log, task-history (archive)
 ```
 Documentation is knowledge, not proof: compare it with the code, tests and configuration, and fix whichever is wrong. `.master-prompt.md` must stay listed in `.gitignore`, never be committed or pushed, and never be included in a ZIP.

@@ -453,3 +453,12 @@ Selected from `roadmap.md` NEXT ACTION items 1 and 2, which the roadmap says to 
 - Owner review: the fifth More button works. The restyle was rejected as still generic and unlike TradingView; restyling is deferred until after Offers, Leads and Models, and nothing is to be restyled meanwhile (D-24).
 - Documentation corrected: verification lines, the roadmap's status of items 1 and 2, and D-24. No code changed in this follow-up.
 - Roadmap note: Offers, Leads and Models are blocked on the owner's framework content, so the owner's chosen order needs that content first.
+
+## Task 019: Source notes for the three books (documentation only)
+
+Requested by the owner so handover sessions need not re-read the PDFs (138, 183 and 385 pages): condensed versions covering key strategies and tactics, leaving out diagrams and stories, Leads kept especially short because it is the least complex, Offers and Money Models in more depth because they involve building.
+
+- Added `my-markdown/static/source-notes/`: `README.md`, `offers-notes.md` (about 920 words), `money-models-notes.md` (about 1,180), `leads-notes.md` (about 440). Written in our own words as working notes, not abridgements; no book text is reproduced.
+- How: text was extracted from the PDFs and read selectively (key chapters, each play's own summary block, the books' end summaries). Gaps are recorded in the README: Offers pricing chapters only partly read; Money Models free goodwill offer not read; Leads mostly summarised from its contents, lead magnet and More/Better/New chapters, Rule of 100 and closing summary. A first draft contained a few lines that went beyond what was read; they were removed or marked before delivery.
+- Docs updated: D-26 (build method and order for the framework content), D-27 (notes are development-only, PDFs stay out of the repo), roadmap (next action, source-materials status), product-state (position, limitations, next steps), developer guide (documentation map).
+- No code changed; no tests or build run. Nothing about the engine was verified in this task, including whether it can express calculated fields.
