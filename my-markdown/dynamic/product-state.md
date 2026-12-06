@@ -23,7 +23,7 @@ The actual current condition of the project. Planned work is in `roadmap.md`, re
 
 ## Task 018 verification (More item and restyle)
 - **Owner machine, 2026-11-30, commit `026e062`:** `npm run typecheck` clean, `npm test` 37 files and 741 tests passed (Vitest 4.1.12; 10 more than 731), `npm run build` succeeded (Vite 7.3.8, 121 modules). Pushed to `main`. The earlier sandbox run (Node 22) gave the same totals. Not confirmed: the GitHub Actions debug APK for `026e062`.
-- **Owner review of the look:** the fifth More button "works fine" (owner, 2026-11-30). The restyle was rejected as still the generic card layout and nothing like TradingView; the owner deferred all restyling until after Offers, Leads and Models (D-24). The stray file `jkcskb` (a saved `git log` listing) was committed by accident in `026e062` and is to be removed with `git rm jkcskb`.
+- **Owner review of the look:** the fifth More button "works fine" (owner, 2026-11-30). The restyle was rejected as still the generic card layout and nothing like TradingView; the owner deferred all restyling until after Offers, Leads and Models (D-24).
 
 ## What exists
 | Area | State | Evidence |
@@ -71,7 +71,6 @@ Vitest, `src/**/*.test.ts`, node environment (no DOM; views are rendered to stat
 
 - **Source notes are selective (Task 019, D-27).** `my-markdown/static/source-notes/` holds condensed working notes of the three books written from a partial read: Offers (Value Equation, building steps and enhancers read closely, pricing chapters only partly), Money Models (all plays except the free goodwill offer), Leads (contents, lead magnets, More/Better/New, Rule of 100 and the end summary only). The README lists the gaps. Percentages and multiples in the notes are the author's rules of thumb, to be checked against the chapter before they become validation rules.
 - **Calculated fields are unverified.** The workbook engine's field types were last described as six, with no computed or calculated field; this was not re-checked in Task 018 or 019. Money Models (30-day profit, refund and cancellation rates, anchor and rollover multiples) will probably need one; check `src/workbooks` before designing that screen.
-- **Docs handover commit:** the owner extracted the documentation updates of 2026-11-30 and the source notes over the repository but had not committed them when last heard from; `jkcskb` (a saved `git log` listing, committed by accident in `026e062`) is to be removed with `git rm jkcskb`.
 
 ## Immediate next steps
 **Read "NEXT ACTION" in `roadmap.md` and D-21 to D-27 in `decision-log.md` first.** The owner's main job for the app is the framework content from the three books, part by part (D-26): start with the first part of the first book (Offers unless the owner changes the order), after checking what the workbook engine can express and getting the owner's approval of a short design. Use the notes in `my-markdown/static/source-notes/` and open the PDF (owner uploads it) at the named chapter when the reasoning is needed. Do not copy book text into the app. Restyling is deferred until after Offers, Leads and Money Models: do not restyle. Profile editing (D-22) is available if the owner prefers it first. S12 stays on hold until the file-upload discussion.
