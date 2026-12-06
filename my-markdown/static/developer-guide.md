@@ -5,12 +5,11 @@ How to understand, set up, run, test, troubleshoot and develop the project, and 
 ## Documentation map
 ```
 my-markdown/
-  .master-prompt.md        private, git-ignored, supplied by the owner each session (agents never touch it)
-  static/                  product-vision, master-specification, architecture, developer-guide
+  static/                  master-prompt (owner-only), product-vision, master-specification, architecture, developer-guide
   static/source-notes/     working summaries of the three source books (offers, money models, leads) and a README; development use only, not app content
   dynamic/                 product-state, roadmap, decision-log, task-history (archive)
 ```
-Documentation is knowledge, not proof: compare it with the code, tests and configuration, and fix whichever is wrong. `.master-prompt.md` must stay listed in `.gitignore`, never be committed or pushed, and never be included in a ZIP.
+Documentation is knowledge, not proof: compare it with the code, tests and configuration, and fix whichever is wrong. `static/master-prompt.md` (and the root `START-HERE.md` that points to it) is tracked in Git, travels inside every AI input ZIP and must not be listed in `.gitignore`. Only the owner changes either file; agents never create, edit, rename or delete them, and never put them in the change-only handover ZIP. They must contain no secrets, because they are stored in the repository. If the master prompt is ever found in `.gitignore`, alert the owner.
 
 ## Prerequisites
 - Node 20.19 or newer (`package.json` engines). CI uses Node 22. npm 10 or 11.
@@ -47,6 +46,7 @@ Run `npm run typecheck`, `npm test` and `npm run build` before any handover. The
 - Ask the owner before changing product direction, scope, the specification, fundamental architecture or anything security-sensitive.
 
 ## Session start (any developer or AI session)
+0. Read `START-HERE.md`, then `my-markdown/static/master-prompt.md`, before any other project file, and follow it. If code execution is available, compute and note its SHA-256 now.
 1. Read the documentation map above, newest `product-state.md` first.
 2. Inspect the real source, tests, `package.json`, configuration and Git state; list where documentation and code disagree.
 3. Decide what is implemented, incomplete, tested and deployed. Do not trust a previous session's description.
@@ -54,11 +54,11 @@ Run `npm run typecheck`, `npm test` and `npm run build` before any handover. The
 
 ## Delivery and handover
 The owner uses Claude's website, not Claude Code, and integrates changes by hand. The owner commits and pushes; agents never do.
-1. Return ONE ZIP containing only new and modified files, with exact project-relative paths, so it can be extracted over the project root. Never a full-project ZIP, never unchanged files, never `.git`, `node_modules`, `dist`, caches or `.master-prompt.md`. Verify the ZIP's contents before presenting it.
+1. Return ONE ZIP containing only new and modified files, with exact project-relative paths, so it can be extracted over the project root. Never a full-project ZIP, never unchanged files, never `.git`, `node_modules`, `dist`, caches, `my-markdown/static/master-prompt.md` or `START-HERE.md`. Before building the ZIP, compute the master prompt's SHA-256 again and confirm it is unchanged. Verify the ZIP's contents before presenting it.
 2. List deleted files explicitly in the brief (a ZIP cannot express deletions), with the `git rm` commands.
 3. Update the documents the change affects: at least `product-state.md`, `roadmap.md`, `decision-log.md`; static documents only when they became inaccurate or requirements changed (specification changes need the owner's approval).
-4. Finish with the post-implementation brief: milestone completed; changes made; tests and verification (what was actually run and where, what was not, what the owner must run locally, with exact commands including `git add` and `git commit -m "subject" -m "detail"`); documentation updated; outstanding issues; deletions; handover; Git next step.
-5. After the owner integrates, tests locally, commits and pushes, the clean AI input clone is refreshed (`git pull origin main`), zipped without `.git`, checked for secrets, and given to the next session together with the private master prompt.
+4. Finish with the post-implementation brief: milestone completed; changes made; tests and verification (what was actually run and where, what was not, the master prompt integrity result (unchanged, or "not verified" when code execution was unavailable; never claim a check that was not run), what the owner must run locally, with exact commands including `git add` and `git commit -m "subject" -m "detail"`); documentation updated; outstanding issues; deletions; handover; Git next step.
+5. After the owner integrates, tests locally, commits and pushes, the clean AI input clone is refreshed (`git pull origin main`), zipped without `.git`, checked for secrets, and given to the next session; the master prompt and `START-HERE.md` are already inside it. Commit messages matter as project reference, so write each one with care.
 A handover is not acceptance. A defect found locally goes back for correction and another validation cycle.
 
 ## Troubleshooting
